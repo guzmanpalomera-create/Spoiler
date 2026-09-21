@@ -1,0 +1,254 @@
+/* ============================================================
+   SPOILER POLÍTICO — Navegador del archivo
+   Esta es la transposición de "Ancient Oath": no una plantilla
+   de artículo, sino la forma de RECORRER la información.
+   El archivo no se lee como una lista. Se atraviesa estación
+   por estación, y cada estación dice una sola cosa.
+   ============================================================ */
+
+.sp-nav-raiz {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-nav-raiz { scroll-snap-type: none; scroll-behavior: auto; }
+}
+
+/* ---------- Estación: la unidad de navegación ---------- */
+.sp-estacion {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100svh;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--sp-e3);
+  padding-block: calc(var(--sp-e5) + 1.2rem + env(safe-area-inset-top, 0px)) var(--sp-e4);
+  padding-inline: var(--sp-gutter);
+  border-bottom: 1px solid var(--sp-linea);
+}
+/* Una estación más alta que la pantalla no debe secuestrar el scroll. */
+.sp-estacion--larga { scroll-snap-stop: normal; }
+
+.sp-estacion__ojo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-e2) var(--sp-e3);
+  align-items: baseline;
+}
+.sp-estacion__cuerpo {
+  display: grid;
+  align-content: center;
+  gap: var(--sp-e3);
+  max-width: var(--sp-ancho-escena);
+  width: 100%;
+  margin-inline: auto;
+}
+.sp-estacion__pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-e2) var(--sp-e3);
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--sp-linea);
+  padding-top: var(--sp-e2);
+}
+
+/* ---------- Barra de mando: dónde estoy en el archivo ---------- */
+.sp-mando {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-e3);
+  padding: 0.7rem var(--sp-gutter);
+  padding-top: calc(0.7rem + env(safe-area-inset-top, 0px));
+  background: color-mix(in srgb, var(--sp-tinta-950) 86%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--sp-linea);
+}
+.sp-mando__marca {
+  font-family: var(--sp-display);
+  font-size: 1.05rem;
+  color: var(--sp-papel-050);
+  white-space: nowrap;
+}
+.sp-mando__folio { font-variant-numeric: tabular-nums; }
+.sp-mando__hueco { flex: 1; }
+
+.sp-mando__barra {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: transparent;
+}
+.sp-mando__barra > i {
+  display: block; height: 2px; width: 0%;
+  background: var(--sp-sello);
+}
+
+/* ---------- Índice: el mapa del archivo ---------- */
+.sp-indice {
+  position: fixed;
+  z-index: 45;
+  right: var(--sp-gutter);
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  align-items: flex-end;
+  margin: 0; padding: 0;
+  list-style: none;
+}
+.sp-indice button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: none;
+  border: 0;
+  padding: 0.2rem 0;
+  cursor: pointer;
+  color: var(--sp-texto-marca);
+  font-family: var(--sp-dato);
+  font-size: var(--sp-t-marca);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.sp-indice button::after {
+  content: "";
+  width: 22px; height: 1px;
+  background: currentColor;
+  transition: width var(--sp-t-rapido) var(--sp-curva), background var(--sp-t-rapido);
+}
+.sp-indice button span {
+  opacity: 0;
+  translate: 6px 0;
+  transition: opacity var(--sp-t-rapido) var(--sp-curva), translate var(--sp-t-rapido) var(--sp-curva);
+}
+.sp-indice button:hover span,
+.sp-indice button:focus-visible span,
+.sp-indice li[aria-current="true"] button span { opacity: 1; translate: 0 0; }
+.sp-indice li[aria-current="true"] button { color: var(--sp-sello-vivo); }
+.sp-indice li[aria-current="true"] button::after { width: 40px; }
+
+@media (max-width: 52rem) {
+  .sp-indice { display: none; }
+}
+
+/* ---------- Tipos de estación ---------- */
+
+/* Expediente: la carátula de un caso */
+.sp-caso {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-e3) var(--sp-e4);
+  align-items: center;
+}
+.sp-caso__titulo {
+  font-family: var(--sp-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 6.4vw, 4.6rem);
+  line-height: 1.0;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--sp-e2);
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.sp-caso__titulo em { font-style: italic; color: var(--sp-sello-vivo); }
+.sp-caso__linea {
+  color: var(--sp-texto-tenue);
+  max-width: 44ch;
+  margin: 0 0 var(--sp-e3);
+}
+.sp-caso__tiras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-e1) var(--sp-e3);
+}
+@media (max-width: 46rem) {
+  .sp-caso { grid-template-columns: 1fr; }
+  .sp-caso > .sp-objeto { --sp-objeto-tam: 5rem; }
+}
+
+/* Dato: una cifra que ocupa la estación entera */
+.sp-dato-grande { text-align: center; }
+.sp-dato-grande__valor {
+  display: block;
+  font-family: var(--sp-display);
+  font-size: clamp(4.5rem, 19vw, 15rem);
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: var(--sp-papel-050);
+}
+.sp-dato-grande__valor small { font-size: 0.28em; letter-spacing: 0; color: var(--sp-sello-vivo); }
+.sp-dato-grande__glosa {
+  display: block;
+  margin: var(--sp-e3) auto 0;
+  max-width: 34ch;
+  color: var(--sp-texto-tenue);
+  font-size: var(--sp-t-entrada);
+  text-wrap: pretty;
+}
+
+/* Vínculo: lo que conecta dos expedientes. El corazón del archivo. */
+.sp-vinculo {
+  display: grid;
+  gap: var(--sp-e3);
+}
+.sp-vinculo__nodos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--sp-e2);
+}
+.sp-nodo {
+  border: 1px solid var(--sp-linea);
+  border-top: 2px solid var(--sp-sello);
+  background: var(--sp-fondo-elevado);
+  padding: var(--sp-e2);
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.sp-nodo:hover, .sp-nodo:focus-visible { border-color: var(--sp-linea-fuerte); background: var(--sp-tinta-700); }
+.sp-nodo strong {
+  font-family: var(--sp-lectura);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--sp-papel-050);
+}
+.sp-nodo p { margin: 0; font-size: var(--sp-t-pie); color: var(--sp-texto-tenue); line-height: 1.5; }
+.sp-vinculo__hilo {
+  font-family: var(--sp-dato);
+  font-size: var(--sp-t-pie);
+  color: var(--sp-folio);
+  border-left: 2px solid var(--sp-folio);
+  padding-left: var(--sp-e2);
+  max-width: 52ch;
+}
+
+/* Pista de navegación al pie */
+.sp-pista {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sp-pista kbd {
+  font-family: var(--sp-dato);
+  font-size: 0.68rem;
+  border: 1px solid var(--sp-linea-fuerte);
+  border-bottom-width: 2px;
+  border-radius: var(--sp-radio-1);
+  padding: 0.12rem 0.38rem;
+  color: var(--sp-texto-tenue);
+}

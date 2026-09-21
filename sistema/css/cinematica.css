@@ -1,0 +1,176 @@
+/* ============================================================
+   SPOILER POLÍTICO — Cinemática
+   Todo lo que oculta algo vive bajo .sp-cine, y esa clase la
+   pone el JS SOLO si el navegador la soporta y el lector no
+   pidió menos movimiento. Sin JS, sin soporte o con
+   prefers-reduced-motion: la historia se ve completa y quieta.
+   Esa es la regla. No la rompas.
+   ============================================================ */
+
+/* ---------- Revelados al entrar en cuadro ---------- */
+.sp-cine [data-sp-revela] {
+  opacity: 0;
+  transition:
+    opacity var(--sp-t-medio) var(--sp-curva-cine),
+    transform var(--sp-t-medio) var(--sp-curva-cine),
+    clip-path var(--sp-t-lento) var(--sp-curva-cine);
+  transition-delay: var(--sp-demora, 0ms);
+}
+
+.sp-cine [data-sp-revela="subir"]    { transform: translateY(28px); }
+.sp-cine [data-sp-revela="bajar"]    { transform: translateY(-20px); }
+.sp-cine [data-sp-revela="izquierda"]{ transform: translateX(-32px); }
+.sp-cine [data-sp-revela="derecha"]  { transform: translateX(32px); }
+.sp-cine [data-sp-revela="escala"]   { transform: scale(1.06); }
+.sp-cine [data-sp-revela="mascara"]  { clip-path: inset(0 0 100% 0); }
+.sp-cine [data-sp-revela="papel"]    { transform: translateY(34px) rotate(-1.6deg); }
+
+.sp-cine [data-sp-revela].sp-en-cuadro {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+.sp-cine [data-sp-revela="papel"].sp-en-cuadro { transform: rotate(-0.5deg); }
+
+/* ---------- Título por palabras: la máscara de portada ---------- */
+.sp-pal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-block: 0.06em;   /* deja respirar descendentes y acentos */
+  margin-block: -0.06em;
+}
+.sp-cine .sp-pal > i {
+  display: inline-block;
+  font-style: inherit;
+  transform: translateY(105%);
+  transition: transform var(--sp-t-cine) var(--sp-curva-cine);
+  transition-delay: var(--sp-demora, 0ms);
+}
+.sp-cine .sp-arranque .sp-pal > i,
+.sp-cine [data-sp-titulo].sp-en-cuadro .sp-pal > i { transform: none; }
+
+/* ---------- Sello de clasificación: se estampa ---------- */
+.sp-cine .sp-sello-clas {
+  opacity: 0;
+  transform: scale(1.9);
+  transition:
+    opacity 180ms linear var(--sp-demora, 900ms),
+    transform 420ms var(--sp-curva-sello) var(--sp-demora, 900ms);
+}
+.sp-cine .sp-arranque .sp-sello-clas {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- Cintas de portada ---------- */
+.sp-cine .sp-portada__cinta,
+.sp-cine .sp-portada__pie,
+.sp-cine .sp-portada__bajada {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--sp-t-medio) var(--sp-curva) var(--sp-demora, 0ms),
+    transform var(--sp-t-medio) var(--sp-curva) var(--sp-demora, 0ms);
+}
+.sp-cine .sp-arranque .sp-portada__cinta,
+.sp-cine .sp-arranque .sp-portada__pie,
+.sp-cine .sp-arranque .sp-portada__bajada {
+  opacity: 1;
+  transform: none;
+}
+.sp-cine .sp-portada__bajada { --sp-demora: 700ms; }
+.sp-cine .sp-portada__pie    { --sp-demora: 950ms; }
+
+/* ---------- Paralaje ---------- */
+[data-sp-paralaje] { will-change: transform; }
+
+/* ---------- Grano vivo ---------- */
+@keyframes sp-deriva {
+  0%   { transform: translate3d(0, 0, 0); }
+  25%  { transform: translate3d(-2%, 1.5%, 0); }
+  50%  { transform: translate3d(1.5%, -1%, 0); }
+  75%  { transform: translate3d(-1%, -2%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.sp-cine .sp-grano { animation: sp-deriva 7s steps(6, end) infinite; }
+
+/* ---------- Escena que respira al entrar (fondo) ---------- */
+.sp-cine .sp-escena--hundida::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 70% at 50% 0%, rgba(192,57,43,.10), transparent 62%);
+  opacity: 0;
+  transition: opacity var(--sp-t-lento) var(--sp-curva);
+  pointer-events: none;
+}
+.sp-cine .sp-escena--hundida.sp-en-cuadro::before { opacity: 1; }
+
+/* ---------- Red de seguridad ----------
+   Si algo falla y un elemento se queda oculto, esta regla lo
+   devuelve. Se activa poniendo .sp-rescate en <html>. */
+.sp-rescate [data-sp-revela],
+.sp-rescate .sp-pal > i,
+.sp-rescate .sp-sello-clas,
+.sp-rescate .sp-portada__cinta,
+.sp-rescate .sp-portada__pie,
+.sp-rescate .sp-portada__bajada {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+
+/* ============================================================
+   Cinemática de las escenas declamadas
+   ============================================================ */
+
+/* El objeto ancla respira. Nunca corre. */
+@keyframes sp-flotar {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-9px) rotate(2deg); }
+}
+.sp-cine .sp-objeto--suelto svg { animation: sp-flotar 9s var(--sp-curva) infinite; }
+.sp-cine .sp-objeto--enflujo svg { animation: sp-flotar 11s var(--sp-curva) infinite; }
+
+/* El enunciado entra palabra por palabra, más lento que la portada. */
+.sp-cine .sp-enunciado .sp-pal > i { transition-duration: var(--sp-t-cine); }
+
+/* La palabra al corte llega desde abajo, como una prensa que baja. */
+.sp-cine .sp-corte__palabra {
+  opacity: 0;
+  transform: translateY(0.14em) scale(1.04);
+  transition:
+    opacity var(--sp-t-lento) var(--sp-curva-cine),
+    transform var(--sp-t-cine) var(--sp-curva-cine);
+}
+.sp-cine .sp-corte__palabra.sp-en-cuadro { opacity: 1; transform: none; }
+
+/* La placa se abre desde el centro. */
+.sp-cine .sp-placa > img,
+.sp-cine .sp-placa > .sp-placa__lienzo {
+  clip-path: inset(12% 0 12% 0);
+  transform: scale(1.1);
+  transition: clip-path var(--sp-t-cine) var(--sp-curva-cine),
+              transform var(--sp-t-cine) var(--sp-curva-cine);
+}
+.sp-cine .sp-placa.sp-en-cuadro > img,
+.sp-cine .sp-placa.sp-en-cuadro > .sp-placa__lienzo {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+
+/* Marquesina. El JS duplica la pista para que el ciclo no tenga costura. */
+@keyframes sp-correr { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.sp-cine .sp-marquesina__pista--viva {
+  animation: sp-correr var(--sp-marquesina-seg, 40s) linear infinite;
+}
+.sp-cine .sp-marquesina:hover .sp-marquesina__pista--viva { animation-play-state: paused; }
+
+.sp-rescate .sp-corte__palabra,
+.sp-rescate .sp-placa > img,
+.sp-rescate .sp-placa > .sp-placa__lienzo {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}

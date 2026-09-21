@@ -1,0 +1,41 @@
+<!-- ============================================================
+     SPOILER POLÍTICO — El objeto ancla
+     Pega este bloque una vez, cerca de <body>. Después invócalo
+     donde lo necesites con:
+       <span class="sp-objeto sp-objeto--enflujo"><svg viewBox="0 0 120 120"><use href="#sp-sello"/></svg></span>
+     Variantes: --enflujo (dentro del texto) · --suelto (detrás de una escena)
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sp-oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#F0D08A"/>
+      <stop offset="34%"  stop-color="#C79A45"/>
+      <stop offset="58%"  stop-color="#8A6520"/>
+      <stop offset="80%"  stop-color="#E3BD6E"/>
+      <stop offset="100%" stop-color="#9C7528"/>
+    </linearGradient>
+    <radialGradient id="sp-cuerpo" cx="38%" cy="30%">
+      <stop offset="0%"   stop-color="#3A2F1A"/>
+      <stop offset="70%"  stop-color="#211A0E"/>
+      <stop offset="100%" stop-color="#120E07"/>
+    </radialGradient>
+
+    <symbol id="sp-sello" viewBox="0 0 120 120">
+      <!-- canto acuñado: el dasharray hace los dientes de la moneda -->
+      <circle cx="60" cy="60" r="55" fill="none" stroke="url(#sp-oro)"
+              stroke-width="5" stroke-dasharray="1.6 5"/>
+      <circle cx="60" cy="60" r="50" fill="url(#sp-cuerpo)"
+              stroke="url(#sp-oro)" stroke-width="2.2"/>
+      <circle cx="60" cy="60" r="42" fill="none" stroke="url(#sp-oro)"
+              stroke-width="0.8" opacity=".75"/>
+      <!-- monograma -->
+      <text x="60" y="58" text-anchor="middle"
+            font-family="Instrument Serif, Georgia, serif" font-size="34"
+            fill="url(#sp-oro)" letter-spacing="1">SP</text>
+      <line x1="40" y1="68" x2="80" y2="68" stroke="url(#sp-oro)" stroke-width="1"/>
+      <text x="60" y="82" text-anchor="middle"
+            font-family="IBM Plex Mono, monospace" font-size="9"
+            fill="url(#sp-oro)" letter-spacing="2.4">MMXXVI</text>
+    </symbol>
+  </defs>
+</svg>

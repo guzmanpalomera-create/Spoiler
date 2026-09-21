@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La carretera que se firmó tres veces — Spoiler Político</title>
+<meta name="description" content="Expediente de muestra del sistema visual de Spoiler Político.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../sistema/css/tokens.css">
+<link rel="stylesheet" href="../sistema/css/escenas.css">
+<link rel="stylesheet" href="../sistema/css/declamacion.css">
+<link rel="stylesheet" href="../sistema/css/cinematica.css">
+<script src="../sistema/js/cinematica.js" defer></script>
+</head>
+<body class="sp">
+
+<p class="sp-aviso sp-marca">Expediente de muestra · Personas, empresas y cifras son ficticias · Sirve para probar el sistema visual</p>
+
+<div class="sp-folio-barra" aria-hidden="true"><i></i></div>
+<div class="sp-grano" aria-hidden="true"></div>
+
+<!-- ============================================================
+     SPOILER POLÍTICO — El objeto ancla
+     Pega este bloque una vez, cerca de <body>. Después invócalo
+     donde lo necesites con:
+       <span class="sp-objeto sp-objeto--enflujo"><svg viewBox="0 0 120 120"><use href="#sp-sello"/></svg></span>
+     Variantes: --enflujo (dentro del texto) · --suelto (detrás de una escena)
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sp-oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#F0D08A"/>
+      <stop offset="34%"  stop-color="#C79A45"/>
+      <stop offset="58%"  stop-color="#8A6520"/>
+      <stop offset="80%"  stop-color="#E3BD6E"/>
+      <stop offset="100%" stop-color="#9C7528"/>
+    </linearGradient>
+    <radialGradient id="sp-cuerpo" cx="38%" cy="30%">
+      <stop offset="0%"   stop-color="#3A2F1A"/>
+      <stop offset="70%"  stop-color="#211A0E"/>
+      <stop offset="100%" stop-color="#120E07"/>
+    </radialGradient>
+
+    <symbol id="sp-sello" viewBox="0 0 120 120">
+      <!-- canto acuñado: el dasharray hace los dientes de la moneda -->
+      <circle cx="60" cy="60" r="55" fill="none" stroke="url(#sp-oro)"
+              stroke-width="5" stroke-dasharray="1.6 5"/>
+      <circle cx="60" cy="60" r="50" fill="url(#sp-cuerpo)"
+              stroke="url(#sp-oro)" stroke-width="2.2"/>
+      <circle cx="60" cy="60" r="42" fill="none" stroke="url(#sp-oro)"
+              stroke-width="0.8" opacity=".75"/>
+      <!-- monograma -->
+      <text x="60" y="58" text-anchor="middle"
+            font-family="Instrument Serif, Georgia, serif" font-size="34"
+            fill="url(#sp-oro)" letter-spacing="1">SP</text>
+      <line x1="40" y1="68" x2="80" y2="68" stroke="url(#sp-oro)" stroke-width="1"/>
+      <text x="60" y="82" text-anchor="middle"
+            font-family="IBM Plex Mono, monospace" font-size="9"
+            fill="url(#sp-oro)" letter-spacing="2.4">MMXXVI</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===================== PORTADA ===================== -->
+<header class="sp-portada" data-sp-arranque>
+  <div class="sp-portada__cinta">
+    <span class="sp-marca sp-marca--sello">Expediente</span>
+    <span class="sp-marca sp-marca--folio">SP-2026-014</span>
+    <span class="sp-espaciador"></span>
+    <span class="sp-marca">Spoiler Político</span>
+  </div>
+
+  <div class="sp-sello-clas" aria-hidden="true">Obra pública</div>
+
+  <div class="sp-portada__centro">
+    <h1 class="sp-portada__titulo" data-sp-titulo="85" data-sp-demora="120">
+      La carretera que se firmó <em>tres veces</em>
+    </h1>
+    <p class="sp-portada__bajada">
+      Tres contratos, tres razones sociales, un mismo domicilio fiscal
+      en el segundo piso de una papelería. Nadie puso una sola piedra.
+    </p>
+  </div>
+
+  <div class="sp-portada__pie">
+    <span class="sp-marca">Por la Redacción</span>
+    <span class="sp-marca">21 de septiembre, 2026</span>
+    <span class="sp-marca">Lectura 9 min</span>
+    <span class="sp-espaciador"></span>
+    <span class="sp-estado sp-estado--confirmado">Documentado</span>
+  </div>
+</header>
+
+<!-- ===================== MARQUESINA ===================== -->
+<div class="sp-marquesina" data-sp-segundos="46" aria-hidden="true">
+  <div class="sp-marquesina__pista sp-marca">
+    <span>Expediente SP-2026-014</span>
+    <span>3 razones sociales</span>
+    <span>1 domicilio fiscal</span>
+    <span>$41.8 MDP</span>
+    <span>14.6 km contratados</span>
+    <span>2.1 km con obra</span>
+    <span>0 actas de entrega-recepción</span>
+    <span>Solicitudes de transparencia: 7</span>
+    <span>Respuestas con testado: 4</span>
+  </div>
+</div>
+
+<!-- ===================== ENTRADA ===================== -->
+<section class="sp-escena">
+  <div class="sp-lectura sp-lectura--entrada" data-sp-revela="subir">
+    <p>El expediente empieza donde terminan casi todos: en un domicilio fiscal.
+    El que aparece en el acta constitutiva de <strong>Construcciones Vallehermoso
+    del Bajío, S.A. de C.V.</strong> corresponde al segundo piso de una papelería
+    sobre la avenida Hidalgo. No hay oficina. No hay recepción. Hay una escalera
+    de metal y una puerta que la dueña del local, cuando le preguntamos, dijo
+    que nunca ha visto abierta.</p>
+
+    <p>Vallehermoso ganó en marzo la modernización de 14.6 kilómetros del camino
+    que une la cabecera municipal con las tres comunidades del norte. Ganó por
+    <strong>adjudicación directa</strong>, la figura que permite saltarse la
+    licitación cuando hay urgencia acreditada. La urgencia, según el acta,
+    era la temporada de lluvias.</p>
+
+    <p>Las lluvias llegaron. La carretera no.</p>
+  </div>
+</section>
+
+<!-- ===================== DECLAMADA 1 ===================== -->
+<section class="sp-declamada">
+  <p class="sp-declamado" data-sp-revela="subir">
+    El expediente cabe en un sello <span class="sp-objeto sp-objeto--enflujo"><svg viewBox="0 0 120 120"><use href="#sp-sello"/></svg></span> de cinco centímetros:
+    tres firmas, un domicilio que no existe y <em>sesenta y cuatro días</em>
+    entre el nacimiento de la empresa y su primer millón.
+  </p>
+  <div class="sp-esquinas">
+    <p class="sp-marca" data-sp-revela="subir">Acta constitutiva · 11 de enero de 2026</p>
+    <p class="sp-marca sp-marca--sello" data-sp-revela="subir">Expediente abierto · sin respuesta</p>
+  </div>
+</section>
+
+<!-- ===================== CIFRAS ===================== -->
+<section class="sp-escena sp-escena--hundida">
+  <h2 class="sp-escena__titulo" data-sp-revela="subir">Lo que dice la Cuenta Pública</h2>
+  <div class="sp-cifras" data-sp-escalona="110">
+    <div>
+      <span class="sp-cifra__valor">$41.8<span> MDP</span></span>
+      <span class="sp-cifra__pie">Monto total de los tres contratos, sumados con sus convenios modificatorios.</span>
+    </div>
+    <div>
+      <span class="sp-cifra__valor">14.6<span> km</span></span>
+      <span class="sp-cifra__pie">Tramo contratado. Verificamos 2.1 km con obra visible, ninguno pavimentado.</span>
+    </div>
+    <div>
+      <span class="sp-cifra__valor">3</span>
+      <span class="sp-cifra__pie">Razones sociales distintas. Un mismo domicilio fiscal y dos apoderados repetidos.</span>
+    </div>
+    <div>
+      <span class="sp-cifra__valor">0</span>
+      <span class="sp-cifra__pie">Actas de entrega-recepción localizadas en el archivo municipal.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PALABRA AL CORTE ===================== -->
+<section class="sp-corte">
+  <p class="sp-corte__palabra" data-sp-paralaje="0.05">Adjudicada</p>
+  <div class="sp-corte__cuerpo">
+    <p data-sp-revela="izquierda">
+      La adjudicación directa existe para emergencias reales: un puente caído,
+      un brote, un deslave. La ley pide acreditar por qué no hubo tiempo de
+      licitar. El municipio acreditó que iba a llover.
+    </p>
+    <p data-sp-revela="derecha" style="--sp-demora:140ms">
+      De los 28 contratos de obra que revisamos en ese ejercicio,
+      <strong>19 se adjudicaron directamente</strong>. La licitación pública
+      dejó de ser la regla y pasó a ser la excepción.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== DOCUMENTO ===================== -->
+<section class="sp-escena">
+  <h2 class="sp-escena__titulo" data-sp-revela="subir">El acta que justifica la prisa</h2>
+  <div class="sp-lectura" data-sp-revela="subir" style="--sp-demora:120ms">
+    <p>El Comité de Adquisiciones sesionó un viernes por la tarde. El acta ocupa
+    página y media. Este es el párrafo que sostiene los 41.8 millones:</p>
+  </div>
+
+  <div class="sp-documento" data-sp-revela="papel" data-sp-paralaje="0.06" style="--sp-demora:220ms">
+    <p>…en virtud de que la temporada de precipitaciones pluviales se encuentra
+    <mark>próxima a iniciar</mark> y que el estado actual del camino representa
+    un riesgo para la población, este Comité determina procedente la
+    <mark>adjudicación directa</mark> prevista en el artículo 42 de la Ley de
+    Obras Públicas, en favor de la persona moral
+    <span class="sp-tachado">████████████████</span>, cuya capacidad técnica
+    quedó acreditada mediante <span class="sp-tachado">██████████</span>…</p>
+    <p class="sp-documento__pie">Acta 14/2026 · Comité de Adquisiciones · Folios 3 y 4 · Obtenida vía transparencia</p>
+  </div>
+
+  <div class="sp-lectura" data-sp-revela="subir" style="--sp-demora:120ms; margin-top: 2.5rem;">
+    <p>Los dos tachones no son nuestros. Así llegó el documento: el municipio
+    <strong>testó el nombre de la empresa ganadora y el soporte de su
+    capacidad técnica</strong> argumentando datos personales. Una persona moral
+    no tiene datos personales.</p>
+  </div>
+</section>
+
+<!-- ===================== CITA ===================== -->
+<section class="sp-escena sp-escena--ancha sp-escena--hundida">
+  <figure class="sp-cita" data-sp-revela="mascara">
+    <blockquote>Yo firmé lo que me pusieron enfrente. El que sabía de la obra era el otro.</blockquote>
+    <figcaption class="sp-marca">Integrante del Comité de Adquisiciones · Entrevista, agosto 2026</figcaption>
+  </figure>
+</section>
+
+<!-- ===================== PLACA ===================== -->
+<figure class="sp-placa" style="margin:0">
+  <svg class="sp-placa__lienzo" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" role="img"
+       aria-label="El tramo contratado de 14.6 kilómetros; solo los primeros 2.1 tienen obra visible.">
+    <rect width="1200" height="500" fill="#07080B"/>
+    <g stroke="#242A37" stroke-width="1">
+      <path d="M0 120 H1200 M0 250 H1200 M0 380 H1200"/>
+    </g>
+    <!-- trazo total contratado -->
+    <path d="M90 250 H1110" stroke="#333B4B" stroke-width="10" stroke-linecap="round"/>
+    <!-- lo que si existe: 2.1 de 14.6 km -->
+    <path d="M90 250 H236" stroke="#C0392B" stroke-width="10" stroke-linecap="round"/>
+    <g font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="2" fill="#6E6757">
+      <text x="90" y="300">KM 0</text>
+      <text x="1110" y="300" text-anchor="end">KM 14.6</text>
+      <text x="90" y="215" fill="#E04A38">2.1 KM CON OBRA VISIBLE</text>
+      <text x="1110" y="215" text-anchor="end" fill="#A79D89">12.5 KM SIN INTERVENIR</text>
+    </g>
+    <g stroke="#6E6757" stroke-width="1">
+      <path d="M90 236 V264 M1110 236 V264 M236 240 V260"/>
+    </g>
+  </svg>
+  <figcaption class="sp-placa__pie sp-marca">
+    Verificación en campo · 14 de agosto de 2026 · Medición con odómetro y GPS
+  </figcaption>
+</figure>
+
+<!-- ===================== FICHA ===================== -->
+<section class="sp-escena">
+  <h2 class="sp-escena__titulo" data-sp-revela="subir">La empresa, en sus papeles</h2>
+  <div class="sp-ficha" data-sp-revela="subir" style="--sp-demora:140ms">
+    <span class="sp-marca sp-marca--sello">Ficha 1 de 3</span>
+    <dl class="sp-ficha__filas">
+      <div><dt>Razón social</dt><dd>Construcciones Vallehermoso del Bajío, S.A. de C.V.</dd></div>
+      <div><dt>Constitución</dt><dd>11 de enero de 2026 — 64 días antes del fallo</dd></div>
+      <div><dt>Capital social</dt><dd>$50,000.00</dd></div>
+      <div><dt>Domicilio fiscal</dt><dd>Av. Hidalgo 214, interior 2 — papelería</dd></div>
+      <div><dt>Objeto social</dt><dd>Construcción, comercio al por menor, servicios de consultoría</dd></div>
+      <div><dt>Padrón de proveedores</dt><dd>Alta el 3 de marzo — 6 días antes del fallo</dd></div>
+      <div><dt>Contratos previos</dt><dd>Ninguno localizado en Compranet</dd></div>
+      <div><dt>Verificación</dt><dd><span class="sp-estado sp-estado--confirmado">Acta constitutiva en poder de la redacción</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ===================== LÍNEA DE TIEMPO ===================== -->
+<section class="sp-escena sp-escena--hundida">
+  <h2 class="sp-escena__titulo" data-sp-revela="subir">Sesenta y cuatro días</h2>
+  <ol class="sp-linea-tiempo" data-sp-escalona="90">
+    <li>
+      <time datetime="2026-01-11">11 ene</time>
+      <div><h3>Se constituye la empresa</h3><p>Capital social de 50 mil pesos. Dos socios, uno de ellos apoderado en las otras dos razones sociales del expediente.</p></div>
+    </li>
+    <li>
+      <time datetime="2026-03-03">3 mar</time>
+      <div><h3>Alta en el padrón de proveedores</h3><p>Seis días antes del fallo. El reglamento municipal pide antigüedad mínima de un ejercicio fiscal.</p></div>
+    </li>
+    <li>
+      <time datetime="2026-03-06">6 mar</time>
+      <div><h3>Sesiona el Comité</h3><p>Viernes, 17:40 horas. Acta 14/2026. Se acredita la urgencia por temporada de lluvias.</p></div>
+    </li>
+    <li>
+      <time datetime="2026-03-09">9 mar</time>
+      <div><h3>Fallo y firma de contrato</h3><p>41.8 millones por 14.6 kilómetros. Anticipo del 30% liberado el mismo día.</p></div>
+    </li>
+    <li>
+      <time datetime="2026-08-14">14 ago</time>
+      <div><h3>Recorrimos el tramo</h3><p>2.1 kilómetros de despalme. Sin base hidráulica, sin carpeta, sin señalización. Ninguna cuadrilla en sitio.</p></div>
+    </li>
+  </ol>
+</section>
+
+<!-- ===================== DECLAMADA 2 ===================== -->
+<section class="sp-declamada">
+  <span class="sp-objeto sp-objeto--suelto"><svg viewBox="0 0 120 120"><use href="#sp-sello"/></svg></span>
+  <h2 class="sp-enunciado" data-sp-titulo="110">
+    El programa terminaba <em>en junio</em>.
+  </h2>
+  <div class="sp-esquinas">
+    <p class="sp-marca" data-sp-revela="subir">Oficio de respuesta · 7 líneas</p>
+    <p class="sp-marca sp-marca--folio" data-sp-revela="subir">Última visita al tramo: 14 ago 2026</p>
+  </div>
+</section>
+
+<!-- ===================== CIERRE ===================== -->
+<section class="sp-escena">
+  <div class="sp-lectura" data-sp-revela="subir">
+    <p>Buscamos a los tres apoderados en los domicilios del acta constitutiva.
+    Ninguno vive ahí. El municipio respondió a nuestras preguntas con un oficio
+    de siete líneas: la obra <strong>“se encuentra en proceso de ejecución
+    conforme al programa”</strong>.</p>
+    <p>El programa terminaba en junio.</p>
+  </div>
+
+  <div class="sp-cierre" data-sp-revela="subir" style="--sp-demora:160ms">
+    <div class="sp-cierre__firma">
+      <strong>Spoiler Político</strong>
+      <span class="sp-marca">Expediente SP-2026-014 · Actualizado el 21 de septiembre de 2026</span>
+    </div>
+    <div>
+      <p class="sp-marca">¿Tienes documentos de este caso?</p>
+      <p class="sp-marca sp-marca--sello">expedientes@spoilerpolitico.com</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

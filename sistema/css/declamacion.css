@@ -1,0 +1,200 @@
+/* ============================================================
+   SPOILER POLÍTICO — Declamación
+   El segundo lenguaje del sistema. escenas.css sirve para leer
+   un expediente; esto sirve para detener al lector.
+   Tomado de la gramática de "Ancient Oath": escena a pantalla
+   completa, tipografía enorme, un objeto ancla que persiste,
+   anotaciones diminutas en las esquinas.
+   Se usa con cuentagotas: 2 o 3 escenas por historia, no más.
+   ============================================================ */
+
+/* ---------- Escena declamada: ocupa la pantalla, dice una cosa ---------- */
+.sp-declamada {
+  position: relative;
+  z-index: 2;
+  min-height: 86svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  padding-block: var(--sp-e5);
+  padding-inline: var(--sp-gutter);
+  overflow: hidden;
+  background: var(--sp-fondo-hundido);
+  border-block: 1px solid var(--sp-linea);
+}
+
+/* El enunciado: la frase que carga la escena */
+.sp-enunciado {
+  font-family: var(--sp-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 10.5vw, 8rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 11ch;
+  margin: 0 auto;
+  color: var(--sp-papel-050);
+}
+.sp-enunciado em { font-style: italic; color: var(--sp-sello-vivo); }
+.sp-enunciado .sp-tenue { color: var(--sp-texto-marca); }
+
+/* Anotaciones en las esquinas: el susurro al pie de la declaración */
+.sp-esquinas {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-e3);
+  align-self: end;
+}
+.sp-esquinas > * { max-width: 24ch; }
+.sp-esquinas > :last-child { text-align: right; }
+@media (max-width: 34rem) {
+  .sp-esquinas { flex-direction: column; gap: var(--sp-e1); }
+  .sp-esquinas > :last-child { text-align: left; }
+}
+
+/* ---------- El objeto ancla ----------
+   En Ancient Oath es una moneda romana. Aquí es el sello del
+   expediente: el mismo objeto reaparece a lo largo de la
+   historia, incrustado en el texto o flotando en una escena. */
+.sp-objeto {
+  display: inline-block;
+  vertical-align: middle;
+  width: var(--sp-objeto-tam, 4.5rem);
+  aspect-ratio: 1;
+  flex: none;
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,.55));
+}
+.sp-objeto svg { width: 100%; height: 100%; display: block; }
+
+/* Incrustado en el flujo del párrafo */
+.sp-objeto--enflujo {
+  --sp-objeto-tam: 2.6em;
+  margin-inline: 0.25em;
+  translate: 0 -0.08em;
+}
+/* Suelto en la escena, detrás del enunciado */
+.sp-objeto--suelto {
+  position: absolute;
+  --sp-objeto-tam: clamp(6rem, 18vw, 13rem);
+  top: 50%; left: 50%;
+  translate: -50% -50%;
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ---------- Párrafo declamado ----------
+   Texto grande, centrado, medido en palabras y no en columna.
+   No es para leer 800 palabras: es para leer 60. */
+.sp-declamado {
+  font-family: var(--sp-lectura);
+  font-size: clamp(1.25rem, 3.1vw, 2.15rem);
+  line-height: 1.42;
+  text-align: center;
+  text-wrap: pretty;
+  max-width: 24ch;
+  margin: 0 auto;
+  color: var(--sp-papel-100);
+}
+.sp-declamado em {
+  font-style: italic;
+  font-family: var(--sp-display);
+  font-size: 1.1em;
+  color: var(--sp-papel-050);
+}
+
+/* ---------- Palabra al corte ----------
+   Una sola palabra, gigantesca, rebanada por el borde de la
+   escena. Es el gesto más caro del sistema: uno por historia. */
+.sp-corte {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--sp-fondo-hundido);
+  padding-inline: var(--sp-gutter);
+  padding-block: 0 var(--sp-e5);
+  display: grid;
+  gap: var(--sp-e4);
+}
+.sp-corte__palabra {
+  font-family: var(--sp-display);
+  font-weight: 400;
+  font-size: clamp(5rem, 24vw, 20rem);
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  text-align: center;
+  margin: 0;
+  color: var(--sp-papel-050);
+  /* Rebanada: la mitad superior de la letra queda fuera de cuadro. */
+  margin-top: -0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sp-corte__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--sp-e4);
+  align-items: center;
+  max-width: var(--sp-ancho-escena);
+  margin-inline: auto;
+  width: 100%;
+}
+.sp-corte__cuerpo p {
+  margin: 0;
+  color: var(--sp-texto-tenue);
+  font-size: var(--sp-t-cuerpo);
+  max-width: 34ch;
+}
+@media (max-width: 46rem) {
+  .sp-corte__cuerpo { grid-template-columns: 1fr; }
+}
+
+/* ---------- Placa: la imagen a sangre entre dos escenas ---------- */
+.sp-placa {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--sp-tinta-950);
+  aspect-ratio: 16 / 7;
+  max-height: 80svh;
+  display: grid;
+  place-items: center;
+}
+.sp-placa > img,
+.sp-placa > .sp-placa__lienzo {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  grid-area: 1 / 1;
+}
+.sp-placa__pie {
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: start;
+  padding: var(--sp-e2) var(--sp-gutter);
+  background: linear-gradient(to top, rgba(7,8,11,.9), transparent);
+  width: 100%;
+}
+@media (max-width: 34rem) { .sp-placa { aspect-ratio: 4 / 5; } }
+
+/* ---------- Marquesina: el ticker de expediente ---------- */
+.sp-marquesina {
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  border-block: 1px solid var(--sp-linea);
+  background: var(--sp-tinta-950);
+  padding-block: 0.6rem;
+}
+.sp-marquesina__pista {
+  display: flex;
+  gap: var(--sp-e4);
+  width: max-content;
+  padding-left: var(--sp-e4);
+}
+.sp-marquesina__pista > span { white-space: nowrap; }
+.sp-marquesina__pista > span::after {
+  content: "·";
+  margin-left: var(--sp-e4);
+  color: var(--sp-sello);
+}

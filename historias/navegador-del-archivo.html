@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Archivo — Spoiler Político</title>
+<meta name="description" content="Navegador del archivo de expedientes de Spoiler Político.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../sistema/css/tokens.css">
+<link rel="stylesheet" href="../sistema/css/escenas.css">
+<link rel="stylesheet" href="../sistema/css/declamacion.css">
+<link rel="stylesheet" href="../sistema/css/navegador.css">
+<link rel="stylesheet" href="../sistema/css/cinematica.css">
+<script src="../sistema/js/cinematica.js" defer></script>
+<script src="../sistema/js/navegador.js" defer></script>
+<style>html,body{height:100%;overflow:hidden}</style>
+</head>
+<body class="sp">
+
+<div class="sp-grano" aria-hidden="true"></div>
+<!-- ============================================================
+     SPOILER POLÍTICO — El objeto ancla
+     Pega este bloque una vez, cerca de <body>. Después invócalo
+     donde lo necesites con:
+       <span class="sp-objeto sp-objeto--enflujo"><svg viewBox="0 0 120 120"><use href="#sp-sello"/></svg></span>
+     Variantes: --enflujo (dentro del texto) · --suelto (detrás de una escena)
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sp-oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#F0D08A"/>
+      <stop offset="34%"  stop-color="#C79A45"/>
+      <stop offset="58%"  stop-color="#8A6520"/>
+      <stop offset="80%"  stop-color="#E3BD6E"/>
+      <stop offset="100%" stop-color="#9C7528"/>
+    </linearGradient>
+    <radialGradient id="sp-cuerpo" cx="38%" cy="30%">
+      <stop offset="0%"   stop-color="#3A2F1A"/>
+      <stop offset="70%"  stop-color="#211A0E"/>
+      <stop offset="100%" stop-color="#120E07"/>
+    </radialGradient>
+
+    <symbol id="sp-sello" viewBox="0 0 120 120">
+      <!-- canto acuñado: el dasharray hace los dientes de la moneda -->
+      <circle cx="60" cy="60" r="55" fill="none" stroke="url(#sp-oro)"
+              stroke-width="5" stroke-dasharray="1.6 5"/>
+      <circle cx="60" cy="60" r="50" fill="url(#sp-cuerpo)"
+              stroke="url(#sp-oro)" stroke-width="2.2"/>
+      <circle cx="60" cy="60" r="42" fill="none" stroke="url(#sp-oro)"
+              stroke-width="0.8" opacity=".75"/>
+      <!-- monograma -->
+      <text x="60" y="58" text-anchor="middle"
+            font-family="Instrument Serif, Georgia, serif" font-size="34"
+            fill="url(#sp-oro)" letter-spacing="1">SP</text>
+      <line x1="40" y1="68" x2="80" y2="68" stroke="url(#sp-oro)" stroke-width="1"/>
+      <text x="60" y="82" text-anchor="middle"
+            font-family="IBM Plex Mono, monospace" font-size="9"
+            fill="url(#sp-oro)" letter-spacing="2.4">MMXXVI</text>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="sp-mando">
+  <span class="sp-mando__marca">Spoiler Político</span>
+  <span class="sp-marca">El Archivo</span>
+  <span class="sp-mando__hueco"></span>
+  <span class="sp-marca sp-marca--sello sp-mando__folio">SP-2026</span>
+  <div class="sp-mando__barra" aria-hidden="true"><i></i></div>
+</header>
+
+<ol class="sp-indice" aria-label="Estaciones del archivo"></ol>
+
+<main class="sp-nav-raiz">
+
+  <!-- ============ 1 · APERTURA ============ -->
+  <section class="sp-estacion" id="apertura" data-folio="SP-2026" data-rotulo="El Archivo">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Archivo abierto</span>
+      <span class="sp-marca">Actualizado el 21 de septiembre de 2026</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <h1 class="sp-enunciado" data-sp-titulo="95" style="max-width:14ch">
+        Catorce expedientes que <em>se tocan</em>
+      </h1>
+      <p class="sp-declamado" data-sp-revela="subir" style="--sp-demora:900ms">
+        No los publicamos como notas sueltas. Los publicamos como lo que son:
+        un solo archivo donde los nombres se repiten.
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-pista sp-marca"><kbd>↓</kbd><kbd>J</kbd> avanzar · <kbd>↑</kbd><kbd>K</kbd> volver</span>
+      <span class="sp-marca sp-marca--folio">14 expedientes · 3 vínculos confirmados</span>
+    </div>
+  </section>
+
+  <!-- ============ 2 · EXPEDIENTE 014 ============ -->
+  <section class="sp-estacion" id="SP-2026-014" data-folio="SP-2026-014" data-rotulo="La carretera">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Expediente</span>
+      <span class="sp-marca sp-marca--folio">SP-2026-014</span>
+      <span class="sp-estado sp-estado--confirmado">Documentado</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <div class="sp-caso">
+        <span class="sp-objeto" style="--sp-objeto-tam:8rem" data-sp-revela="escala">
+          <svg viewBox="0 0 120 120"><use href="#sp-sello"/></svg>
+        </span>
+        <div>
+          <h2 class="sp-caso__titulo" data-sp-revela="subir">La carretera que se firmó <em>tres veces</em></h2>
+          <p class="sp-caso__linea" data-sp-revela="subir" style="--sp-demora:120ms">
+            Tres contratos, tres razones sociales, un mismo domicilio fiscal en el
+            segundo piso de una papelería. Nadie puso una sola piedra.
+          </p>
+          <div class="sp-caso__tiras" data-sp-revela="subir" style="--sp-demora:220ms">
+            <span class="sp-marca">Obra pública</span>
+            <span class="sp-marca">$41.8 MDP</span>
+            <span class="sp-marca">14.6 km</span>
+            <span class="sp-marca">Adjudicación directa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Verificado en campo · 14 ago 2026</span>
+      <button class="sp-marca sp-marca--sello" data-sp-ir="vinculo-domicilio"
+              style="background:none;border:0;cursor:pointer;font:inherit">
+        Ver el vínculo con otros 2 expedientes →
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ 3 · DATO ============ -->
+  <section class="sp-estacion" id="dato-monto" data-folio="SP-2026-014" data-rotulo="El monto">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca">Dato del expediente 014</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <p class="sp-dato-grande" data-sp-revela="subir">
+        <span class="sp-dato-grande__valor">41.8<small> MDP</small></span>
+        <span class="sp-dato-grande__glosa">
+          Pagados por 14.6 kilómetros de camino. Verificamos 2.1 kilómetros de
+          despalme y ningún metro de carpeta asfáltica.
+        </span>
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: Cuenta Pública y tres convenios modificatorios</span>
+      <span class="sp-estado sp-estado--confirmado">Cifra confirmada</span>
+    </div>
+  </section>
+
+  <!-- ============ 4 · VÍNCULO ============ -->
+  <section class="sp-estacion sp-estacion--larga" id="vinculo-domicilio" data-folio="VÍNCULO 01" data-rotulo="El domicilio">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--folio">Vínculo 01 de 03</span>
+      <span class="sp-marca">Av. Hidalgo 214, interior 2</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <div class="sp-vinculo">
+        <h2 class="sp-caso__titulo" data-sp-revela="subir" style="max-width:20ch">
+          Tres expedientes, <em>un mismo timbre</em>
+        </h2>
+        <p class="sp-vinculo__hilo" data-sp-revela="subir" style="--sp-demora:120ms">
+          El apoderado legal de Vallehermoso aparece como accionista en las actas
+          constitutivas de las otras dos. Las tres dieron de alta el mismo domicilio
+          fiscal. Las tres se constituyeron en un lapso de nueve semanas.
+        </p>
+        <div class="sp-vinculo__nodos" data-sp-escalona="110">
+          <button class="sp-nodo" type="button" data-sp-ir="SP-2026-014">
+            <span class="sp-marca sp-marca--folio">SP-2026-014</span>
+            <strong>La carretera</strong>
+            <p>Obra pública · $41.8 MDP · adjudicación directa</p>
+          </button>
+          <button class="sp-nodo" type="button" data-sp-ir="SP-2026-009">
+            <span class="sp-marca sp-marca--folio">SP-2026-009</span>
+            <strong>Las despensas</strong>
+            <p>Programa social · $6.2 MDP · padrón sin domicilios</p>
+          </button>
+          <button class="sp-nodo" type="button" data-sp-ir="SP-2026-011">
+            <span class="sp-marca sp-marca--folio">SP-2026-011</span>
+            <strong>El alumbrado</strong>
+            <p>Servicios · $18.4 MDP · arrendamiento a 10 años</p>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Método: cruce de actas constitutivas y padrón de proveedores</span>
+      <span class="sp-estado sp-estado--confirmado">3 de 3 verificados</span>
+    </div>
+  </section>
+
+  <!-- ============ 5 · EXPEDIENTE 009 ============ -->
+  <section class="sp-estacion" id="SP-2026-009" data-folio="SP-2026-009" data-rotulo="Las despensas">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Expediente</span>
+      <span class="sp-marca sp-marca--folio">SP-2026-009</span>
+      <span class="sp-estado sp-estado--proceso">En litigio de transparencia</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <div class="sp-caso">
+        <span class="sp-objeto" style="--sp-objeto-tam:8rem" data-sp-revela="escala">
+          <svg viewBox="0 0 120 120"><use href="#sp-sello"/></svg>
+        </span>
+        <div>
+          <h2 class="sp-caso__titulo" data-sp-revela="subir">El padrón sin <em>domicilios</em></h2>
+          <p class="sp-caso__linea" data-sp-revela="subir" style="--sp-demora:120ms">
+            6.2 millones en despensas para 4,100 familias. El padrón entregado
+            tiene nombres y no tiene dónde viven. 340 nombres se repiten.
+          </p>
+          <div class="sp-caso__tiras" data-sp-revela="subir" style="--sp-demora:220ms">
+            <span class="sp-marca">Programa social</span>
+            <span class="sp-marca">$6.2 MDP</span>
+            <span class="sp-marca">340 duplicados</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Recurso de revisión interpuesto · agosto 2026</span>
+      <button class="sp-marca sp-marca--sello" data-sp-ir="vinculo-domicilio"
+              style="background:none;border:0;cursor:pointer;font:inherit">Volver al vínculo →</button>
+    </div>
+  </section>
+
+  <!-- ============ 6 · EXPEDIENTE 011 ============ -->
+  <section class="sp-estacion" id="SP-2026-011" data-folio="SP-2026-011" data-rotulo="El alumbrado">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Expediente</span>
+      <span class="sp-marca sp-marca--folio">SP-2026-011</span>
+      <span class="sp-estado sp-estado--negado">Información negada</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <div class="sp-caso">
+        <span class="sp-objeto" style="--sp-objeto-tam:8rem" data-sp-revela="escala">
+          <svg viewBox="0 0 120 120"><use href="#sp-sello"/></svg>
+        </span>
+        <div>
+          <h2 class="sp-caso__titulo" data-sp-revela="subir">Diez años de luz, <em>pagados hoy</em></h2>
+          <p class="sp-caso__linea" data-sp-revela="subir" style="--sp-demora:120ms">
+            Un arrendamiento de luminarias que compromete el presupuesto municipal
+            hasta 2036. El contrato está testado en 11 de sus 14 páginas.
+          </p>
+          <div class="sp-caso__tiras" data-sp-revela="subir" style="--sp-demora:220ms">
+            <span class="sp-marca">Servicios</span>
+            <span class="sp-marca">$18.4 MDP</span>
+            <span class="sp-marca">Vigencia 2036</span>
+            <span class="sp-marca sp-marca--sello">11 de 14 páginas testadas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Tres solicitudes · tres negativas por “secreto comercial”</span>
+      <span class="sp-estado sp-estado--negado">Sin acceso</span>
+    </div>
+  </section>
+
+  <!-- ============ 7 · EL PATRÓN ============ -->
+  <section class="sp-estacion" id="patron" data-folio="PATRÓN" data-rotulo="El patrón">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca">Lo que sale al cruzar los catorce</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <p class="sp-dato-grande" data-sp-revela="subir">
+        <span class="sp-dato-grande__valor">19<small> de 28</small></span>
+        <span class="sp-dato-grande__glosa">
+          Contratos de obra adjudicados directamente en el ejercicio. La licitación
+          pública dejó de ser la regla y pasó a ser la excepción.
+        </span>
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Base de datos propia · 28 contratos revisados uno por uno</span>
+      <span class="sp-marca sp-marca--folio">Descargable en formato abierto</span>
+    </div>
+  </section>
+
+  <!-- ============ 8 · CIERRE ============ -->
+  <section class="sp-estacion" id="cierre" data-folio="SP-2026" data-rotulo="Contribuir">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">El archivo sigue abierto</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <span class="sp-objeto sp-objeto--suelto"><svg viewBox="0 0 120 120"><use href="#sp-sello"/></svg></span>
+      <h2 class="sp-enunciado" data-sp-titulo="110">Falta el <em>que sigue</em>.</h2>
+      <div class="sp-esquinas">
+        <p class="sp-marca" data-sp-revela="subir">expedientes@spoilerpolitico.com</p>
+        <p class="sp-marca sp-marca--folio" data-sp-revela="subir">Recibimos documentos · protegemos a quien los manda</p>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Spoiler Político · spoilerpolitico.com</span>
+      <span class="sp-pista sp-marca"><kbd>Home</kbd> volver al inicio</span>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

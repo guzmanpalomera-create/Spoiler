@@ -1,0 +1,101 @@
+/* ============================================================
+   SPOILER POLÍTICO — Tokens del sistema visual
+   Un solo mundo visual, deliberadamente: expediente en tinta.
+   No hay modo claro. Un expediente no se lee en papel blanco.
+   ============================================================ */
+
+:root {
+  /* --- Tinta: el archivo, el fondo --- */
+  --sp-tinta-950: #07080B;
+  --sp-tinta-900: #0B0D12;
+  --sp-tinta-800: #11141B;
+  --sp-tinta-700: #191D27;
+  --sp-tinta-600: #242A37;
+  --sp-tinta-500: #333B4B;
+
+  /* --- Papel: el documento, el texto --- */
+  --sp-papel-050: #FAF7F0;
+  --sp-papel-100: #F0EBE0;
+  --sp-papel-200: #DED6C6;
+  --sp-papel-400: #A79D89;
+  --sp-papel-600: #6E6757;
+
+  /* --- Sello: lacre, clasificación, alerta --- */
+  --sp-sello:        #C0392B;
+  --sp-sello-vivo:   #E04A38;
+  --sp-sello-humo:   rgba(192, 57, 43, 0.12);
+  --sp-sello-borde:  rgba(192, 57, 43, 0.38);
+
+  /* --- Folio: numeración, marcas de archivo, acento secundario --- */
+  --sp-folio:        #D9A441;
+  --sp-folio-humo:   rgba(217, 164, 65, 0.12);
+
+  /* --- Verificación: estados de dato --- */
+  --sp-confirmado:   #5C9E7A;
+  --sp-en-proceso:   #D9A441;
+  --sp-negado:       #C0392B;
+
+  /* --- Roles semánticos: usa SIEMPRE estos, no los crudos --- */
+  --sp-fondo:          var(--sp-tinta-900);
+  --sp-fondo-elevado:  var(--sp-tinta-800);
+  --sp-fondo-hundido:  var(--sp-tinta-950);
+  --sp-texto:          var(--sp-papel-100);
+  --sp-texto-tenue:    var(--sp-papel-400);
+  --sp-texto-marca:    var(--sp-papel-600);
+  --sp-linea:          rgba(240, 235, 224, 0.10);
+  --sp-linea-fuerte:   rgba(240, 235, 224, 0.22);
+  --sp-acento:         var(--sp-sello);
+
+  /* --- Tipografía --- */
+  --sp-display: "Instrument Serif", "Playfair Display", Georgia, "Times New Roman", serif;
+  --sp-lectura: "Newsreader", Georgia, "Times New Roman", serif;
+  --sp-dato:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Escala fluida. El display crece con la pantalla; el cuerpo casi no. */
+  --sp-t-portada:  clamp(2.7rem, 8.6vw, 6.8rem);
+  --sp-t-escena:   clamp(2.1rem, 6.4vw, 4.4rem);
+  --sp-t-cita:     clamp(1.6rem, 4.6vw, 3.1rem);
+  --sp-t-entrada:  clamp(1.15rem, 2.4vw, 1.45rem);
+  --sp-t-cuerpo:   clamp(1.05rem, 1.15vw, 1.2rem);
+  --sp-t-pie:      0.875rem;
+  --sp-t-marca:    0.7rem;
+
+  --sp-alto-display: 0.94;
+  --sp-alto-cuerpo:  1.68;
+  --sp-track-marca:  0.18em;
+
+  /* --- Ritmo --- */
+  --sp-e1: 0.5rem;
+  --sp-e2: 1rem;
+  --sp-e3: 1.5rem;
+  --sp-e4: 2.5rem;
+  --sp-e5: 4rem;
+  --sp-e6: 6.5rem;
+  --sp-e7: 10rem;
+
+  --sp-medida: 34rem;        /* ~65 caracteres de lectura */
+  --sp-ancho-escena: 76rem;
+  --sp-gutter: clamp(1.25rem, 5vw, 4rem);
+
+  /* --- Movimiento --- */
+  --sp-t-rapido: 240ms;
+  --sp-t-medio:  620ms;
+  --sp-t-lento:  1100ms;
+  --sp-t-cine:   1800ms;
+  --sp-curva:        cubic-bezier(0.22, 0.61, 0.36, 1);
+  --sp-curva-cine:   cubic-bezier(0.16, 1, 0.3, 1);
+  --sp-curva-sello:  cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --sp-radio-0: 0px;
+  --sp-radio-1: 2px;
+}
+
+/* Sin movimiento: todo llega a su estado final, nada se traslada. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sp-t-rapido: 1ms;
+    --sp-t-medio:  1ms;
+    --sp-t-lento:  1ms;
+    --sp-t-cine:   1ms;
+  }
+}
