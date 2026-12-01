@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tú pagas y compites. Ellos, no. — Spoiler Político</title>
+<title>Tú pagas y compites. Ellos, no. | Spoiler Político</title>
 <meta name="description" content="Cinco puertas por donde el dinero de todos se escapa hacia pocos, con nombres en México y Jalisco y el nivel de prueba de cada uno.">
 <meta name="author" content="Isaac Guzmán">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
 <link rel="stylesheet" href="../sistema/css/tokens.css">
 <link rel="stylesheet" href="../sistema/css/escenas.css">
 <link rel="stylesheet" href="../sistema/css/declamacion.css">
@@ -181,6 +181,90 @@
   .mx-dato span{display:block;margin-top:.6rem;font-family:var(--sp-lectura);font-size:1rem;line-height:1.5;color:var(--sp-texto-tenue);max-width:32rem}
 </style>
 
+<style id="claro">
+  /* Tema claro de los especiales de Spoiler (blanco de diario). Reasigna los
+     tokens del sistema oscuro y agranda la lectura. */
+  :root{
+    color-scheme:light;
+    --sp-tinta-950:#ffffff;--sp-tinta-900:#ffffff;--sp-tinta-800:#f4f2ee;--sp-tinta-700:#ebe7e0;--sp-tinta-600:#e2ddd5;--sp-tinta-500:#cfc8bd;
+    --sp-papel-050:#141414;--sp-papel-100:#141414;--sp-papel-200:#2b2724;--sp-papel-400:#56514c;--sp-papel-600:#6b655f;
+    --sp-sello:#d42a26;--sp-sello-vivo:#d42a26;--sp-sello-humo:rgba(212,42,38,.06);--sp-sello-borde:rgba(212,42,38,.35);
+    --sp-folio:#2a64a6;--sp-folio-humo:rgba(42,100,166,.08);
+    --sp-confirmado:#2e7d4f;--sp-en-proceso:#a87900;--sp-negado:#d42a26;
+    --sp-fondo:#ffffff;--sp-fondo-elevado:#f4f2ee;--sp-fondo-hundido:#ffffff;
+    --sp-texto:#141414;--sp-texto-tenue:#56514c;--sp-texto-marca:#6b655f;
+    --sp-linea:#e2ddd5;--sp-linea-fuerte:#cfc8bd;
+    --sp-display:"Archivo","Arial Narrow",Arial,sans-serif;
+    --sp-lectura:"Source Serif 4",Georgia,serif;
+    --sp-dato:"Archivo",Arial,sans-serif;
+    --sp-t-cuerpo:clamp(1.12rem,1.35vw,1.25rem);
+    --sp-t-pie:.95rem;--sp-t-marca:.8rem;--sp-track-marca:.06em;
+    --amarillo:#f6cf16;--banda:#f4f2ee;
+  }
+  html,body{background:#fff}
+  .sp-grano{display:none}
+  .sp-nav-raiz{scroll-snap-type:none!important}
+  .sp-estacion{min-height:0;scroll-snap-align:none;padding-block:clamp(3.5rem,7vw,6rem) clamp(2rem,4vw,3rem);border-bottom:1px solid var(--sp-linea)}
+  .sp-estacion:nth-of-type(odd){background:var(--banda)}
+  .sp-estacion#apertura{background:#fff;min-height:auto}
+  .sp-mando{background:rgba(255,255,255,.94);backdrop-filter:none}
+  .sp-mando__marca{font-family:var(--sp-display);font-weight:900;font-stretch:80%;font-size:1.15rem;letter-spacing:0}
+  .sp-marca{font-family:var(--sp-dato);font-weight:600;font-size:.8rem;letter-spacing:.06em}
+  .sp-estacion__pie .sp-marca{font-weight:500;font-size:.82rem;letter-spacing:.02em;text-transform:none}
+  /* Titulares: Archivo 900 estrecho, sin cursivas */
+  .sp-enunciado,.mx-t,.mx-ficha-p h3,.mx-circuito b,.mx-golpe,.mx-cuenta,.mx-dato b,.mx-vivo b,.mx-barra b,.mx-puertas i,.mx-cifra__valor{font-family:var(--sp-display);font-weight:900;font-stretch:72%;letter-spacing:-.01em}
+  .sp-enunciado{font-size:clamp(3rem,9vw,7rem)!important;line-height:.92;text-transform:none}
+  .mx-t{font-size:clamp(2.2rem,5.4vw,4rem);line-height:.98;max-width:22ch}
+  .sp-enunciado em,.mx-t em,.mx-golpe b{font-style:normal;color:var(--sp-sello)}
+  .sp-declamado{font-family:var(--sp-lectura);color:#141414}
+  .mx-firma{font-family:var(--sp-display);font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:none;color:#141414}
+  .mx-p,.mx-quien p,.mx-lineas li,.mx-pend li,.mx-noconsta li{font-size:clamp(1.1rem,1.3vw,1.22rem);line-height:1.6}
+  .mx-quien li>b{font-family:var(--sp-display);font-weight:800;font-stretch:85%;font-size:1.35rem;line-height:1.15}
+  .mx-quien li>b small{font-family:var(--sp-display);font-weight:500;font-stretch:100%;font-size:.85rem;letter-spacing:0;color:var(--sp-texto-tenue)}
+  .mx-quien-t,.mx-nota,.mx-cien-pie,.mx-vivo span,.mx-rol,.mx-campo label,.mx-presets button,.mx-prueba,details.mx-fuentes summary,details.mx-fuentes b{font-family:var(--sp-dato)}
+  .mx-quien-t{font-size:.95rem;font-weight:800;letter-spacing:.08em}
+  .mx-nota{font-size:1rem;line-height:1.5;color:var(--sp-folio)}
+  .mx-cien-pie{font-size:1rem;line-height:1.5;color:var(--sp-texto-tenue);max-width:28rem}
+  .mx-vivo b{font-size:clamp(2.4rem,7vw,4.4rem)}
+  .mx-vivo span{font-size:.85rem;font-weight:600;letter-spacing:.03em;text-transform:none}
+  .mx-prueba{font-size:.75rem;font-weight:700;letter-spacing:.06em}
+  .mx-prueba.per{color:#8a6500;background:var(--amarillo);border-color:var(--amarillo)}
+  .mx-circuito li{background:#fff}
+  .mx-circuito b{font-size:1.7rem;line-height:1}
+  .mx-circuito span{font-size:1.05rem;color:#3a3632}
+  .mx-puertas button{background:#fff;border:2px solid #141414}
+  .mx-puertas button:hover,.mx-puertas button:focus-visible{border-color:var(--sp-sello);background:#fff5f4}
+  .mx-puertas i{font-size:3rem}
+  .mx-puertas b{font-family:var(--sp-display);font-weight:800;font-size:1.2rem}
+  .mx-puertas span{font-size:1rem;color:#3a3632}
+  .mx-cita p{font-family:var(--sp-lectura);font-style:italic;font-weight:400;font-size:clamp(1.4rem,2.6vw,1.9rem);color:#141414}
+  .mx-cita{border-left-color:var(--amarillo);border-left-width:6px}
+  .mx-cita footer{font-size:.9rem;font-family:var(--sp-dato)}
+  .mx-dato span,.mx-cien-pie b{font-size:1.08rem;color:#3a3632}
+  .mx-barra span{font-family:var(--sp-dato);font-size:.95rem;color:#3a3632}
+  .mx-barra .pista{background:#e2ddd5}
+  .mx-barra .pista i{background:#56514c}
+  .mx-entrada{background:#fff;border:2px solid #141414}
+  .mx-entrada input,.mx-entrada span{font-family:var(--sp-display);font-weight:800;font-stretch:80%}
+  .mx-campo label{font-size:.9rem;font-weight:700;letter-spacing:.04em}
+  .mx-presets button{font-size:.95rem;font-weight:600;border:1.5px solid #141414;color:#141414}
+  .mx-golpe{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.02}
+  .mx-quien li{border-left-color:#141414}
+  .mx-lienzo{background:#fff}
+  .sp-indice button{color:#8a847c}
+  .sp-indice li[aria-current="true"] button{color:var(--sp-sello)}
+  details.mx-fuentes li{font-size:1rem;color:#3a3632}
+  details.mx-fuentes summary{font-size:.95rem;font-weight:800;color:var(--sp-folio)}
+  .sp-pista kbd{color:#56514c}
+  .sp-estado{font-family:var(--sp-dato);font-weight:700;font-size:.8rem}
+  @media (max-width:40rem){.mx-quien li>b{font-size:1.2rem}.sp-estacion{padding-block:3rem 2rem}}
+  .mx-golpe b{font-weight:900}
+  .sp-estacion{padding-top:calc(clamp(3.5rem,7vw,6rem) + 3rem + env(safe-area-inset-top,0px))}
+  .sp-indice button span{opacity:0!important}
+  .sp-indice button:hover span,.sp-indice button:focus-visible span{opacity:1!important}
+  @media (min-width:52.01rem){.sp-estacion{padding-right:calc(var(--sp-gutter) + 4rem)}}
+  @media (max-width:40rem){.sp-mando .sp-marca:not(.sp-mando__folio){display:none}.sp-mando__folio{white-space:nowrap}.sp-estacion{padding-top:5.5rem}}
+</style>
 </head>
 <body class="sp">
 
@@ -223,8 +307,8 @@
       <span class="sp-marca">México · Jalisco · 1 de diciembre de 2026</span>
     </div>
     <div class="sp-estacion__cuerpo">
-      <h1 class="sp-enunciado" data-sp-titulo="90" style="max-width:15ch;font-size:clamp(2.6rem,6.6vw,5.4rem)">Tú pagas y compites. <em>Ellos, no.</em></h1>
-      <p class="sp-declamado" data-sp-revela="subir" style="--sp-demora:800ms;max-width:36ch;font-size:clamp(1.1rem,2.2vw,1.55rem)">
+      <h1 class="sp-enunciado" style="max-width:15ch;font-size:clamp(2.6rem,6.6vw,5.4rem)">Tú pagas y compites. <em>Ellos, no.</em></h1>
+      <p class="sp-declamado" style="--sp-demora:800ms;max-width:36ch;font-size:clamp(1.1rem,2.2vw,1.55rem)">
         Cómo funciona la matrix en México y Jalisco: un sistema donde unos pocos no pagan, no compiten y no responden ante la ley. Y lo pagas tú.
       </p>
       <div class="mx-vivo" aria-live="off">
@@ -516,7 +600,7 @@
       <span class="sp-marca sp-marca--sello">Se puede cambiar</span>
     </div>
     <div class="sp-estacion__cuerpo">
-      <h2 class="sp-enunciado" data-sp-titulo="100" style="max-width:15ch">Las puertas están escritas. <em>Se pueden cerrar.</em></h2>
+      <h2 class="sp-enunciado" style="max-width:15ch">Las puertas están escritas. <em>Se pueden cerrar.</em></h2>
       <div class="mx-dos" style="align-items:start">
         <div>
           <p class="mx-nota" style="margin-bottom:.8rem">CINCO REGLAS QUE CIERRAN LAS CINCO PUERTAS</p>
