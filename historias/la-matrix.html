@@ -74,7 +74,7 @@
 
   /* --- Barras --- */
   .mx-barras{display:grid;gap:1rem;width:100%}
-  .mx-barra{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,1fr) auto;gap:.8rem;align-items:center}
+  .mx-barra{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,1fr) 5.2rem;gap:.8rem;align-items:center}
   .mx-barra span{font-family:var(--sp-dato);font-size:.74rem;color:var(--sp-texto-tenue)}
   .mx-barra .pista{height:34px;background:var(--sp-tinta-700);position:relative}
   .mx-barra .pista i{position:absolute;inset:0 auto 0 0;width:0;background:var(--sp-papel-400);transition:width 1.4s var(--sp-curva-cine)}
@@ -110,6 +110,19 @@
   .mx-tarjeta p{margin:0;font-family:var(--sp-lectura);font-size:.95rem;line-height:1.5;color:var(--sp-texto-tenue)}
   .mx-tarjeta .big{font-family:var(--sp-display);font-size:2.4rem;line-height:1;color:var(--sp-papel-050)}
 
+  .mx-leyenda{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+  .mx-prueba{display:inline-block;font-family:var(--sp-dato);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .5rem;border:1px solid currentColor;white-space:nowrap}
+  .mx-prueba.doc{color:var(--sp-confirmado)}
+  .mx-prueba.per{color:var(--sp-folio)}
+  .mx-prueba.den{color:var(--sp-sello-vivo)}
+  .mx-qeq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:var(--sp-e2)}
+  .mx-ficha-p{border:1px solid var(--sp-linea);background:var(--sp-fondo-elevado);padding:var(--sp-e2) var(--sp-e2) 1.1rem;display:grid;gap:.6rem;align-content:start}
+  .mx-ficha-p header{display:grid;gap:.35rem;justify-items:start;border-bottom:1px solid var(--sp-linea);padding-bottom:.7rem}
+  .mx-ficha-p h3{margin:0;font-family:var(--sp-display);font-weight:400;font-size:1.65rem;line-height:1.05;color:var(--sp-papel-050)}
+  .mx-rol{margin:0;font-family:var(--sp-dato);font-size:.7rem;letter-spacing:.04em;color:var(--sp-texto-tenue);line-height:1.4}
+  .mx-ficha-p p{margin:0;font-family:var(--sp-lectura);font-size:.96rem;line-height:1.5;color:var(--sp-texto)}
+  .mx-ficha-p p b{color:var(--sp-papel-050);font-weight:600}
+  .mx-ficha-p .mx-regla{font-size:.88rem;color:var(--sp-texto-tenue);border-left:2px solid var(--sp-linea-fuerte);padding-left:.7rem}
   /* --- Desaparecidos --- */
   .mx-lienzo{position:relative;width:100%;height:min(52vh,30rem);min-height:15rem}
   .mx-lienzo canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -398,27 +411,141 @@
     </div>
   </section>
 
-  <!-- ============ 9 · QUIÉN GANA ============ -->
-  <section class="sp-estacion sp-estacion--larga" id="quien-gana" data-folio="VÍNCULO" data-rotulo="Quién gana">
+  <!-- ============ 9 · QUIÉN ES QUIÉN · NACIONAL ============ -->
+  <section class="sp-estacion sp-estacion--larga" id="qeq-nacional" data-folio="QUIÉN ES QUIÉN" data-rotulo="Quién · país">
     <div class="sp-estacion__ojo">
-      <span class="sp-marca sp-marca--sello">Quién gana</span>
-      <span class="sp-marca">Legal no quiere decir neutral</span>
+      <span class="sp-marca sp-marca--sello">Quién es quién · México</span>
+      <span class="sp-marca">Nombres, lo que obtienen y qué tan probado está</span>
     </div>
     <div class="sp-estacion__cuerpo">
-      <h2 class="mx-t">Cada regla <em>tiene dueño</em></h2>
-      <div class="mx-tarjetas">
-        <div class="mx-tarjeta"><span class="sp-marca sp-marca--folio">Las 22 fortunas</span><span class="big">219 mil mdd</span><p>Slim, Larrea, Baillères y 19 más. Nunca habían sido tantos ni habían tenido tanto. Ganan con: sin impuesto a la herencia, mercados concentrados.</p></div>
-        <div class="mx-tarjeta"><span class="sp-marca sp-marca--folio">Los perdonados</span><span class="big">108</span><p>Contribuyentes que se llevaron la mitad de las condonaciones. Otras 201 empresas se ampararon para que no se supieran sus nombres.</p></div>
-        <div class="mx-tarjeta"><span class="sp-marca sp-marca--folio">Los partidos</span><span class="big">7,737 mdp</span><p>Dinero público en 2026, un año sin elección federal. Morena recibe cerca de un tercio.</p></div>
-        <div class="mx-tarjeta"><span class="sp-marca sp-marca--folio">Los proveedores sin concurso</span><span class="big">130 mil</span><p>Adjudicaciones directas del gobierno federal en 2023. Quien conoce al que firma compite con ventaja.</p></div>
-        <div class="mx-tarjeta"><span class="sp-marca sp-marca--folio">El crimen organizado</span><span class="big">93 de 100</span><p>Delitos fuera del sistema. Donde nadie investiga, delinquir casi no cuesta.</p></div>
-        <div class="mx-tarjeta"><span class="sp-marca sp-marca--folio">El que gobierna</span><span class="big">7</span><p>Órganos que lo vigilaban y ya no existen. Gana el poder en turno, sea quien sea.</p></div>
+      <h2 class="mx-t">Los que ganan <em>con las reglas de todos</em></h2>
+      <div class="mx-leyenda">
+        <span class="mx-prueba doc">Documento oficial o resolución</span>
+        <span class="mx-prueba per">Investigación periodística</span>
+        <span class="mx-prueba den">Denuncia sin resolver</span>
       </div>
-      <p class="mx-nota">Aquí no se acusa a nadie de un delito. Se señala quién saca ventaja de una regla pública.</p>
+      <div class="mx-qeq">
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba doc">Documento</span><h3>Carlos Slim Helú</h3><p class="mx-rol">Grupo Carso · América Móvil</p></header>
+          <p><b>Fortuna:</b> unos 107 mil millones de dólares en 2025; crece 273 dólares por segundo desde 2020, según Oxfam.</p>
+          <p><b>Del Estado:</b> en septiembre de 2025 dos filiales de Carso firmaron con Pemex un contrato de hasta <b>1,991 millones de dólares</b> para perforar 32 pozos en Ixachi, con pagos desde 2027. Sus constructoras levantaron tramos del Tren Maya.</p>
+          <p class="mx-regla">Regla que lo favorece: mercados concentrados, sin impuesto a la riqueza ni a la herencia. Grupo Carso está entre las empresas que se ampararon para no aparecer en la lista de condonaciones.</p>
+        </article>
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba doc">Documento</span><h3>Germán Larrea Mota-Velasco</h3><p class="mx-rol">Grupo México · Ferromex</p></header>
+          <p><b>Fortuna:</b> la multiplicó 2.4 veces desde 2020, la mayor ganancia de la pandemia según Oxfam.</p>
+          <p><b>Del Estado:</b> la concesión del corredor ferroviario. La Línea 4 del tren ligero de Guadalajara corre dentro de su derecho de vía y parte de la obra quedó condicionada a un acuerdo con Ferromex.</p>
+          <p class="mx-regla">Regla que lo favorece: concesiones de bienes públicos a 50 años o más. Grupo México también está en la lista de amparados.</p>
+        </article>
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba doc">Resolución</span><h3>Ricardo Salinas Pliego</h3><p class="mx-rol">Grupo Elektra · TV Azteca</p></header>
+          <p><b>Del Estado:</b> veinte años de litigio fiscal. Tras perder en la Suprema Corte en noviembre de 2025, pactó <b>32,132 millones</b> en parcialidades hasta julio de 2027. Lo discutido superaba los 48 mil millones.</p>
+          <p class="mx-regla">Regla que lo favorece: el amparo fiscal como forma de pagar tarde y pagar menos. Elektra y TV Azteca también se ampararon en el caso de las condonaciones.</p>
+        </article>
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba per">Periodismo</span><h3>Los perdonados del SAT</h3><p class="mx-rol">Televisa · Cemex · Peñoles · bancos · equipos de futbol</p></header>
+          <p>De 2007 a 2018 se condonaron <b>400,902 millones</b>. Según la lista publicada por Reforma, se ampararon para no ser exhibidos Cemex, Grupo Carso, Chedraui, Liverpool, Palacio de Hierro, Elektra, Cinépolis, América Móvil, TV Azteca, Televisa, GM, Volkswagen, Grupo México, Gruma y Peñoles, entre otras.</p>
+          <p class="mx-regla">López Obrador atribuyó a Televisa 20,488 millones y a Cemex 12,775. Es su cifra, publicada en su libro; el SAT no la ha desglosado.</p>
+        </article>
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba doc">Proceso penal</span><h3>Hermanos Farías Laguna</h3><p class="mx-rol">Marina · aduanas de Tampico y Altamira</p></header>
+          <p>El vicealmirante Manuel Roberto (detenido en septiembre de 2025) y el excontralmirante Fernando (capturado en Argentina en abril de 2026, procesado el 27 de agosto) son señalados por la FGR de operar el <b>huachicol fiscal</b>: diésel importado como si fuera aceite para no pagar impuestos. MCCI lo ligó a 31 buques.</p>
+          <p class="mx-regla">Son sobrinos del exsecretario de Marina Rafael Ojeda, a quien no se le imputa nada. Desde el sexenio pasado, la Marina administra puertos y aduanas marítimas.</p>
+        </article>
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba doc">Documento</span><h3>Los partidos</h3><p class="mx-rol">Morena, PAN, PRI, MC, PVEM, PT</p></header>
+          <p><b>7,737 millones</b> de dinero público en 2026, un año sin elección federal. Morena recibe cerca de un tercio por su votación.</p>
+          <p class="mx-regla">Regla que los favorece: la fórmula constitucional la escriben y votan los propios partidos.</p>
+        </article>
+      </div>
     </div>
     <div class="sp-estacion__pie">
-      <span class="sp-marca">Fuentes: Oxfam · SAT / Expansión · INE · IMCO · INEGI · DOF</span>
-      <span class="sp-estado sp-estado--confirmado">6 de 6 con fuente pública</span>
+      <span class="sp-marca">Fuentes: Oxfam · comunicado de Grupo Carso a la BMV · SAT · SCJN · Reforma vía Animal Político · FGR · MCCI · INE</span>
+      <span class="sp-estado sp-estado--confirmado">Ninguna ficha acusa un delito que no esté en un expediente</span>
+    </div>
+  </section>
+
+  <!-- ============ 10 · QUIÉN ES QUIÉN · JALISCO ============ -->
+  <section class="sp-estacion sp-estacion--larga" id="qeq-jalisco" data-folio="QUIÉN ES QUIÉN" data-rotulo="Quién · Jalisco">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Quién es quién · Jalisco</span>
+      <span class="sp-marca">Gobierna Movimiento Ciudadano desde 2018; la oposición es Morena</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <h2 class="mx-t">Jalisco tiene <em>sus propios dueños</em></h2>
+      <div class="mx-qeq">
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba den">Denuncias</span><h3>Pablo Lemus Navarro</h3><p class="mx-rol">MC · gobernador 2024–2030 · antes alcalde de Zapopan y Guadalajara</p></header>
+          <p>Dos denuncias ante la FGR, ambas de Morena. Una, de la diputada Cecilia Márquez, acusa una triangulación de terrenos en Providencia: su madre compró uno en 2015 por 6.6 millones, cambió el uso de suelo y terminó en torres de la inmobiliaria Terla. Otra, de un regidor de Zapopan, dice que el municipio depositó unos 300 millones en Accendo Banco.</p>
+          <p class="mx-regla">Lo comprobado: Accendo perdió su licencia en 2021 y debe 3,024 millones a entidades de gobierno, según el IPAB. Lo no comprobado: el monto de Zapopan y cualquier delito. No hay resolución en ninguna de las dos denuncias.</p>
+        </article>
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba doc">Resolución</span><h3>Enrique Alfaro Ramírez</h3><p class="mx-rol">MC · gobernador 2018–2024</p></header>
+          <p>El Rancho Izaguirre fue intervenido por autoridades en 2024, durante su gobierno. En marzo de 2025 un colectivo de buscadoras entró y lo exhibió. La <b>CNDH acreditó omisiones</b> de la fiscalía estatal y 12 funcionarios son investigados.</p>
+          <p class="mx-regla">Organizaciones como Imdec llaman a la era MC en la metrópoli «Movimiento Inmobiliario» por el auge de permisos. Es una opinión de parte, no un hallazgo.</p>
+        </article>
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba doc">Contrato</span><h3>Operación y Comercialización Ideas Creativas</h3><p class="mx-rol">Montaje del FIFA Fan Fest · filial de OCESA según La Jornada</p></header>
+          <p>Contrato <b>CTO-104/26</b> por <b>300 millones</b>, firmado el 17 de marzo de 2026 a través del Fideicomiso Mundial Jalisco 2026 (núm. 100323864). Fue el gasto más grande del Mundial en Jalisco.</p>
+          <p class="mx-regla">Jalisco sí lo publicó, a diferencia de la CDMX y Nuevo León. Lo que no publicó es cuánto le pagó a la FIFA por los derechos de transmisión.</p>
+        </article>
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba doc">Contrato</span><h3>La FIFA</h3><p class="mx-rol">Organizador del Mundial 2026</p></header>
+          <p>Una filial de la FIFA cobró <b>16.9 millones</b> por 3,207 paquetes de uniformes Adidas para voluntarios, unos 5 mil pesos cada uno. El estado pagó además 48.9 millones de seguridad privada para cerrar las calles del estadio y 9.2 millones de oficinas.</p>
+          <p class="mx-regla">Regla que la favorece: el Contrato de Ciudad Sede de 2018. La ciudad paga, la FIFA se queda con boletos, patrocinios y derechos.</p>
+        </article>
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba per">Periodismo</span><h3>Grupo Universidad</h3><p class="mx-rol">Familia Padilla · Universidad de Guadalajara</p></header>
+          <p>Raúl Padilla controló los recursos de la UdeG 34 años, hasta su muerte en 2023 (Proceso). El periodista Pedro Mellado documentó 16 empresas universitarias que administraba, con <b>575 millones</b> asignados en 2021. La UdeG recibe más de 7,600 millones federales en 2026.</p>
+          <p class="mx-regla">Ninguna autoridad ha auditado a fondo ese entramado de empresas y fideicomisos. El grupo sigue operando con Trinidad Padilla.</p>
+        </article>
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba doc">Sanción</span><h3>Carlos Lomelí Bolaños</h3><p class="mx-rol">Morena · senador · exsuperdelegado federal en Jalisco</p></header>
+          <p>Renunció como superdelegado en julio de 2019 tras una investigación de MCCI sobre farmacéuticas ligadas a él (Lomedic, Abisalud) con contratos de gobierno por <b>164 millones</b>. La Función Pública multó e inhabilitó a dos de ellas.</p>
+          <p class="mx-regla">Lomelí niega ser dueño. Un tribunal anuló la sanción a Lomedic. Va aquí para que quede claro que la matrix no tiene un solo partido.</p>
+        </article>
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba per">Periodismo</span><h3>Los grandes del agua</h3><p class="mx-rol">Cerveceras, tequileras, refresqueras, inmobiliarias, CFE</p></header>
+          <p>En Jalisco hay concesionados <b>2,619 hm³</b> de agua subterránea y la recarga es de 2,352: se saca más de lo que entra. 35 de 59 acuíferos tienen déficit. Entre los mayores usuarios, Imdec y The Guadalajara Reporter (2019) nombran a Cervecería Modelo, Sauza, Santa Anita Golf Club y la CFE.</p>
+          <p class="mx-regla">En 2026 la Conagua empezó a revisar a los 50 mayores usuarios de Jalisco. No ha publicado sus nombres ni sus volúmenes.</p>
+        </article>
+        <article class="mx-ficha-p">
+          <header><span class="mx-prueba doc">Sanción EUA</span><h3>CJNG · la empresa</h3><p class="mx-rol">«El 03», «El Cachas» y sus empresas</p></header>
+          <p>El Tesoro de EUA señala a Juan Carlos Valencia González, «El 03», hijastro de «El Mencho», como nuevo líder. En julio de 2026 sancionó a 55 personas y empresas, entre ellas tequileras de Amatitán y Tequila, gasolineras y constructoras, y ligó a Gerardo Botello, «El Cachas», al Rancho Izaguirre.</p>
+          <p class="mx-regla">Ya son más de 250 personas y empresas sancionadas desde 2015. Casi todas por otro país.</p>
+        </article>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuentes: SinEmbargo · IPAB · CNDH · Serendipia · Animal Político · Proceso · MCCI · SFP · IIEG · Informador · Tesoro de EUA vía Infobae</span>
+      <span class="sp-estado sp-estado--proceso">Cada ficha dice qué está probado y qué no</span>
+    </div>
+  </section>
+
+  <!-- ============ 10b · MUNDIAL CONTRA BÚSQUEDA ============ -->
+  <section class="sp-estacion" id="mundial" data-folio="SP-2026-JAL" data-rotulo="Mundial">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Jalisco · prioridades</span>
+      <span class="sp-estado sp-estado--confirmado">Contratos públicos</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <div class="mx-dos">
+        <div>
+          <h2 class="mx-t">Para la FIFA hubo dinero. <em>Para buscar a 16 mil, no.</em></h2>
+          <p class="mx-p" style="margin-top:var(--sp-e3)">Para cumplirle a la FIFA, el gobierno de Jalisco gastó al menos 377 millones en siete contratos. Es más de cuatro veces lo que le dio este año a la Comisión Estatal de Búsqueda, en el estado con más personas desaparecidas del país.</p>
+        </div>
+        <div data-mx-anim>
+          <p class="mx-nota" style="margin-bottom:1rem">Millones de pesos, 2026</p>
+          <div class="mx-barras">
+            <div class="mx-barra rojo"><span>Compromisos con la FIFA</span><div class="pista"><i style="--v:100%"></i></div><b>377</b></div>
+            <div class="mx-barra"><span>Comisión Estatal de Búsqueda</span><div class="pista"><i style="--v:21.8%"></i></div><b>82</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: Animal Político con contratos de la PNT · Serendipia · presupuesto estatal 2026</span>
+      <span class="sp-estado sp-estado--confirmado">Documentado</span>
     </div>
   </section>
 
@@ -441,28 +568,6 @@
     <div class="sp-estacion__pie">
       <span class="sp-marca">Fuente: RNPDNO vía El Financiero (6/08/2026) · Registro estatal · TResearch vía Crónica</span>
       <span class="sp-estado sp-estado--proceso">Registros no conciliados</span>
-    </div>
-  </section>
-
-  <!-- ============ 11 · JALISCO: LA MÁQUINA LOCAL ============ -->
-  <section class="sp-estacion sp-estacion--larga" id="jalisco" data-folio="SP-2026-JAL" data-rotulo="Jalisco">
-    <div class="sp-estacion__ojo">
-      <span class="sp-marca sp-marca--sello">Jalisco</span>
-      <span class="sp-marca">Menos pobre que el país (18.6&nbsp;% contra 29.6&nbsp;%). El más impune, según México Evalúa.</span>
-    </div>
-    <div class="sp-estacion__cuerpo">
-      <p class="mx-rosa-dice">ROSA · El dueño le subió la renta. Se fue a vivir a la periferia, lejos de su puesto.</p>
-      <h2 class="mx-t">Jalisco: la misma máquina, <em>con piezas propias</em></h2>
-      <div class="mx-tarjetas mx-tarjetas--4">
-        <div class="mx-tarjeta"><span class="sp-marca sp-marca--folio">Teuchitlán</span><span class="big">47</span><p>Detenidos por el Rancho Izaguirre, centro de reclutamiento forzoso del CJNG según la FGR. No lo encontró el Estado: lo encontraron las buscadoras. La CNDH acreditó omisiones de la fiscalía estatal.</p></div>
-        <div class="mx-tarjeta"><span class="sp-marca sp-marca--folio">El negocio sigue</span><span class="big">+70</span><p>Personas y empresas sancionadas por EUA por fraudes de tiempo compartido del CJNG en Puerto Vallarta. «El Mencho» murió el 22 de febrero de 2026; las sanciones a su red de fraudes vienen de Estados Unidos.</p></div>
-        <div class="mx-tarjeta"><span class="sp-marca sp-marca--folio">Impunidad</span><span class="big">97.8&nbsp;%</span><p>Jalisco tuvo en 2024 el índice de impunidad más alto del país, según México Evalúa. Y 91.7 de cada 100 delitos ni siquiera entran al sistema.</p></div>
-        <div class="mx-tarjeta"><span class="sp-marca sp-marca--folio">La ciudad que expulsa</span><span class="big">+110&nbsp;%</span><p>Subió la renta en la colonia Americana de 2015 a 2025. El gobierno gastó al menos 377 millones del fideicomiso del Mundial. Cuando la obra pública embellece, gana quien ya era dueño.</p></div>
-      </div>
-    </div>
-    <div class="sp-estacion__pie">
-      <span class="sp-marca">Fuente: FGR · CNDH · Sedena · Tesoro de EUA · México Evalúa · INEGI · Líder Empresarial · Grupo Animal</span>
-      <span class="sp-estado sp-estado--proceso">Impunidad, renta y Mundial: una sola fuente cada uno</span>
     </div>
   </section>
 
@@ -497,6 +602,8 @@
           <li><b>Capa 03</b><a href="https://aaradill.github.io/estudio_cofece_poder_de_mercado_sept_2016.pdf">Cofece, Poder de mercado y bienestar</a> · <a href="https://imco.org.mx/wp-content/uploads/2024/12/ReporteIRC.pdf">IMCO, Índice de Riesgos de Corrupción 2024</a></li>
           <li><b>Capa 04</b><a href="https://imco.org.mx/pisa-2022-dos-de-cada-tres-estudiantes-en-mexico-no-alcanzan-el-nivel-basico-de-aprendizajes-en-matematicas/">IMCO, PISA 2022</a> · <a href="https://iieg.jalisco.gob.mx/acervo/portal/reportes/2026/08/boletin_economico_iieg_jalisco_agosto_2026.pdf">IIEG, informalidad 2.º trimestre 2026</a></li>
           <li><b>Contraste</b><a href="https://www.nmas.com.mx/nacional/porcentaje-inegi-pobreza-mexico-2025-cuantas-personas-viven-esta-situacion-cifra/">INEGI, pobreza 2024 (N+)</a> · <a href="https://mexicocomovamos.mx/wp-content/uploads/2025/12/InfografiaMCV_SalarioMinimo_2026.pdf">México, ¿cómo vamos?, salario mínimo</a></li>
+          <li><b>Quién es quién · país</b><a href="https://expansion.mx/empresas/2025/09/29/grupo-carso-acuerda-perforar-pozos-pemex-campo-ixachi">Contrato Carso–Pemex en Ixachi (Expansión)</a> · <a href="https://www.animalpolitico.com/2019/05/televisoras-bancos-equipos-futbol-lista-beneficiados-condonacion-impuestos">Lista de beneficiados por condonaciones (Animal Político)</a> · <a href="https://obras.expansion.mx/construccion/2019/10/03/cemex-entre-las-empresas-condonadas-por-el-sat-pero-amparadas">Empresas amparadas (Expansión Obras)</a> · <a href="https://politica.expansion.mx/mexico/2021/10/26/turin-cemex-y-vw-ganaron-en-condonacion-fiscal-con-pena-y-calderon-segun-amlo">Cifras de López Obrador sobre condonaciones (Expansión)</a> · <a href="https://politica.expansion.mx/mexico/2026/08/20/quien-es-fernando-farias-laguna-huachicol-fiscal">Fernando Farías Laguna (Expansión)</a> · <a href="https://www.cronica.com.mx/nacional/2026/08/27/vinculan-a-proceso-a-fernando-farias-laguna-por-huachicol-fiscal/">Vinculación a proceso (Crónica)</a> · <a href="https://politica.expansion.mx/mexico/2025/09/09/lo-que-se-sabe-de-la-red-de-huachicol-fiscal-desmantelada">Red de huachicol fiscal (Expansión)</a></li>
+          <li><b>Quién es quién · Jalisco</b><a href="https://www.sinembargo.mx/4515737/alfaro-y-lemus-avalaron-boom-inmobiliario-sin-consulta-y-con-despojos-acusan-vecinos/">Denuncia por terrenos en Providencia e Imdec (SinEmbargo)</a> · <a href="https://www.sinembargo.mx/4431172/jalisco-pablo-lemus-entre-presuntos-fraudes-y-un-banco-fantasma/">Denuncia por Accendo Banco (SinEmbargo)</a> · <a href="https://www.bloomberglinea.com/2021/09/28/accendo-banco-pierde-licencia-bancaria-y-la-cnbv-inicia-proceso-de-liquidacion/">Accendo pierde licencia (Bloomberg Línea)</a> · <a href="https://serendipia.digital/datos-y-mas/costo-del-fan-fest/">Contrato CTO-104/26 y fideicomiso (Serendipia)</a> · <a href="https://grupoanimal.mx/politica/mundial-2026-jalisco-costo-sede-guadalajara">Siete contratos del Mundial (Animal Político)</a> · <a href="https://www.proceso.com.mx/reportajes/2023/4/15/raul-padilla-mas-de-tres-decadas-de-cacicazgo-en-la-udeg-304593.html">Raúl Padilla y la UdeG (Proceso)</a> · <a href="https://politica.expansion.mx/mexico/2019/07/12/renuncia-superdelgado-jalisco-carlos-lomeli-bolanos-mcci">Renuncia de Lomelí (Expansión)</a> · <a href="https://politica.expansion.mx/mexico/2020/07/27/la-sfp-multa-e-inhabilita-a-dos-farmaceuticas-del-exsuperdelegado-carlos-lomeli">Sanción de la SFP (Expansión)</a> · <a href="https://www.infobae.com/mexico/2026/07/23/quienes-son-los-sancionados-por-eeuu-vinculados-al-cjng-esta-es-la-lista-del-tesoro/">Sancionados del CJNG, julio 2026 (Infobae)</a> · <a href="https://letrafria.com/a-pesar-de-deficit-conagua-otorga-mas-concesiones-de-explotacion-de-acuiferos-en-el-sur-de-jalisco-a-agroindustria/">Concesiones de agua (Letra Fría)</a></li>
           <li><b>Quién gana</b><a href="https://expansion.mx/economia/2026/01/19/oxfam-los-ultrarricos-tienen-4-000-veces-mas-probabilidades-de-ocupar-un-cargo-politico">Oxfam, Oligarquía o democracia (Expansión)</a> · <a href="https://grupoanimal.mx/politica/ine-alza-financiamiento-partidos-2026">INE, financiamiento 2026 (Grupo Animal)</a></li>
           <li><b>Jalisco</b><a href="https://www.elfinanciero.com.mx/estados/2026/08/06/jalisco-acumula-26-investigaciones-por-la-desaparicion-de-jovenes-en-un-solo-mes/">Desaparecidos (El Financiero)</a> · <a href="https://www.cronica.com.mx/jalisco/guadalajara/2026/07/28/jalisco-sale-del-primer-lugar-nacional-en-personas-desaparecidas-ahora-ocupa-el-noveno-sitio/">TResearch (Crónica)</a> · <a href="https://zetatijuana.com/2026/03/fgr-confirma-rancho-izaguirre-era-campo-de-adiestramiento-del-cjng-cndh-acredita-omisiones-de-fiscalia-jalisciense/">Rancho Izaguirre (Zeta)</a> · <a href="https://www.nmas.com.mx/nacional/el-mencho-es-abatido-jalisco-gobierno-mexico-confirma-muerte-nemesio-oseguera-lider-cjng/">Muerte de «El Mencho» (N+)</a> · <a href="https://www.elfinanciero.com.mx/mundo/2026/02/19/eu-debilita-al-cjng-tesoro-de-eu-sanciona-a-complejo-turistico-de-puerto-vallarta/">Sanciones del Tesoro (El Financiero)</a> · <a href="https://www.elimparcial.com/mexico/2026/03/18/impunidad-en-mexico-alcanza-9923-de-los-delitos-revela-mexico-evalua/">Impunidad por estado (El Imparcial)</a> · <a href="https://mide.jalisco.gob.mx/mide/reporte/ficha_indicador/2057">Cifra negra Jalisco (MIDE)</a> · <a href="https://www.liderempresarial.com/bajo-la-pobreza-en-jalisco/">Pobreza Jalisco (Líder Empresarial)</a> · <a href="https://www.liderempresarial.com/puede-guadalajara-repoblar-su-centro-sin-provocar-mas-gentrificacion/">Renta en la Americana (Líder Empresarial)</a> · <a href="https://grupoanimal.mx/politica/mundial-2026-jalisco-costo-sede-guadalajara">Costo del Mundial (Grupo Animal)</a></li>
         </ul>
