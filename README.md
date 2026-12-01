@@ -28,10 +28,14 @@ sistema/
 historias/
   navegador-del-archivo.html   El navegador. Es el entregable principal.
   expediente-demo.html         Un expediente completo, para leer en largo.
+  la-matrix.html               Expediente real: las reglas que producen la realidad
+                               de México y Jalisco, y quién gana con ellas.
 ```
 
-Los dos HTML de `historias/` usan datos **ficticios**. Personas, empresas y
-cifras están inventadas para probar el sistema sin publicar acusaciones.
+`navegador-del-archivo.html` y `expediente-demo.html` usan datos **ficticios**.
+Personas, empresas y cifras están inventadas para probar el sistema sin publicar
+acusaciones. `la-matrix.html` usa datos **reales** con fuente al pie de cada
+estación; lo que tiene una sola fuente va marcado en amarillo.
 
 ## La regla que no se rompe
 

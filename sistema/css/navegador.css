@@ -26,6 +26,9 @@
   position: relative;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  /* minmax(0,…): sin esto, una rejilla auto-fit adentro (.sp-cifras) ensancha
+     la columna a su contenido mínimo y la estación se sale de la pantalla. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-e3);
   padding-block: calc(var(--sp-e5) + 1.2rem + env(safe-area-inset-top, 0px)) var(--sp-e4);
   padding-inline: var(--sp-gutter);
@@ -42,6 +45,7 @@
 }
 .sp-estacion__cuerpo {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   gap: var(--sp-e3);
   max-width: var(--sp-ancho-escena);
@@ -139,6 +143,15 @@
 
 @media (max-width: 52rem) {
   .sp-indice { display: none; }
+  /* En teléfono casi toda estación con cifras o texto es más alta que la
+     pantalla: el imán obligatorio impedía leerla completa. */
+  .sp-nav-raiz { scroll-snap-type: y proximity; }
+  .sp-estacion { scroll-snap-stop: normal; }
+}
+/* Con el índice visible, la estación le deja su carril: si no, el rótulo
+   activo se encima en la última columna de cifras o nodos. */
+@media (min-width: 52.01rem) {
+  .sp-estacion { padding-right: calc(var(--sp-gutter) + 10rem); }
 }
 
 /* ---------- Tipos de estación ---------- */

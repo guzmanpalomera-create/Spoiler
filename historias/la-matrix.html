@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La matrix está escrita — Spoiler Político</title>
+<meta name="description" content="Cómo funcionan las reglas que producen la realidad de México y Jalisco —leyes, instituciones, mercado, educación— y quién gana con ellas. Con datos públicos.">
+<meta name="author" content="Isaac Guzmán">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../sistema/css/tokens.css">
+<link rel="stylesheet" href="../sistema/css/escenas.css">
+<link rel="stylesheet" href="../sistema/css/declamacion.css">
+<link rel="stylesheet" href="../sistema/css/navegador.css">
+<link rel="stylesheet" href="../sistema/css/cinematica.css">
+<script src="../sistema/js/cinematica.js" defer></script>
+<script src="../sistema/js/navegador.js" defer></script>
+<style>
+  html,body{height:100%;overflow:hidden}
+  /* Nodo que no navega: misma pieza, sin gesto de botón */
+  .sp-nodo--fijo{cursor:default}
+  .sp-nodo--fijo:hover{border-color:var(--sp-linea);background:var(--sp-fondo-elevado)}
+  .sp-nodo .sp-regla{font-family:var(--sp-dato);font-size:.72rem;letter-spacing:.04em;color:var(--sp-folio);line-height:1.5;margin:0}
+  .sp-firma{font-family:var(--sp-dato);font-size:var(--sp-t-marca);letter-spacing:var(--sp-track-marca);text-transform:uppercase;color:var(--sp-texto-tenue);text-align:center;margin:0}
+  .sp-texto{font-family:var(--sp-lectura);font-size:var(--sp-t-cuerpo);line-height:var(--sp-alto-cuerpo);color:var(--sp-texto);max-width:var(--sp-medida);margin:0}
+  .sp-texto + .sp-texto{margin-top:var(--sp-e2)}
+  .sp-texto strong{color:var(--sp-papel-050);font-weight:600}
+  .sp-capa-titulo{font-family:var(--sp-display);font-weight:400;font-size:var(--sp-t-escena);line-height:var(--sp-alto-display);letter-spacing:-.015em;margin:0;max-width:18ch;color:var(--sp-papel-050)}
+  .sp-capa-titulo em{font-style:italic;color:var(--sp-sello-vivo)}
+  .sp-fuentes{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;max-width:var(--sp-ancho-escena);columns:1}
+  .sp-fuentes li{font-family:var(--sp-lectura);font-size:var(--sp-t-pie);line-height:1.5;color:var(--sp-texto-tenue);padding-left:1rem;border-left:1px solid var(--sp-linea)}
+  .sp-fuentes a{color:var(--sp-papel-100);text-decoration-color:var(--sp-sello-borde);text-underline-offset:3px;overflow-wrap:anywhere}
+  .sp-fuentes b{font-family:var(--sp-dato);font-weight:500;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sp-folio);margin-right:.4rem}
+  .sp-noconsta{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-e2);max-width:46rem}
+  .sp-noconsta li{font-family:var(--sp-lectura);font-size:var(--sp-t-cuerpo);line-height:1.55;color:var(--sp-texto);padding-left:var(--sp-e3);position:relative}
+  .sp-noconsta li::before{content:"—";position:absolute;left:0;color:var(--sp-sello-vivo)}
+</style>
+</head>
+<body class="sp">
+
+<div class="sp-grano" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sp-oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#F0D08A"/>
+      <stop offset="34%"  stop-color="#C79A45"/>
+      <stop offset="58%"  stop-color="#8A6520"/>
+      <stop offset="80%"  stop-color="#E3BD6E"/>
+      <stop offset="100%" stop-color="#9C7528"/>
+    </linearGradient>
+    <radialGradient id="sp-cuerpo" cx="38%" cy="30%">
+      <stop offset="0%"   stop-color="#3A2F1A"/>
+      <stop offset="70%"  stop-color="#211A0E"/>
+      <stop offset="100%" stop-color="#120E07"/>
+    </radialGradient>
+    <symbol id="sp-sello" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="55" fill="none" stroke="url(#sp-oro)" stroke-width="5" stroke-dasharray="1.6 5"/>
+      <circle cx="60" cy="60" r="50" fill="url(#sp-cuerpo)" stroke="url(#sp-oro)" stroke-width="2.2"/>
+      <circle cx="60" cy="60" r="42" fill="none" stroke="url(#sp-oro)" stroke-width="0.8" opacity=".75"/>
+      <text x="60" y="58" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="34" fill="url(#sp-oro)" letter-spacing="1">SP</text>
+      <line x1="40" y1="68" x2="80" y2="68" stroke="url(#sp-oro)" stroke-width="1"/>
+      <text x="60" y="82" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="url(#sp-oro)" letter-spacing="2.4">MMXXVI</text>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="sp-mando">
+  <span class="sp-mando__marca">Spoiler Político</span>
+  <span class="sp-marca">La matrix</span>
+  <span class="sp-mando__hueco"></span>
+  <span class="sp-marca sp-marca--sello sp-mando__folio">SP-2026-MX</span>
+  <div class="sp-mando__barra" aria-hidden="true"><i></i></div>
+</header>
+
+<ol class="sp-indice" aria-label="Estaciones del expediente"></ol>
+
+<main class="sp-nav-raiz">
+
+  <!-- ============ APERTURA ============ -->
+  <section class="sp-estacion" id="apertura" data-folio="SP-2026-MX" data-rotulo="La matrix">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Expediente especial</span>
+      <span class="sp-marca">México · Jalisco</span>
+      <span class="sp-marca">Actualizado el 1 de diciembre de 2026</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <h1 class="sp-enunciado" data-sp-titulo="95" style="max-width:13ch">
+        La matrix no es invisible. <em>Está escrita.</em>
+      </h1>
+      <p class="sp-firma" data-sp-revela="subir" style="--sp-demora:700ms">Por Isaac Guzmán</p>
+      <p class="sp-declamado" data-sp-revela="subir" style="--sp-demora:900ms;max-width:30ch">
+        No es una conspiración. Es un conjunto de reglas —leyes, instituciones,
+        mercados, escuelas, costumbres— que decide quién paga, quién cobra y
+        quién nunca rinde cuentas. Aquí está, capa por capa, con datos públicos.
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-pista sp-marca"><kbd>↓</kbd><kbd>J</kbd> avanzar · <kbd>↑</kbd><kbd>K</kbd> volver</span>
+      <span class="sp-marca sp-marca--folio">5 capas · 2 territorios · 1 pregunta: ¿quién gana?</span>
+    </div>
+  </section>
+
+  <!-- ============ MAPA DE CAPAS ============ -->
+  <section class="sp-estacion sp-estacion--larga" id="mapa" data-folio="MAPA" data-rotulo="Las cinco capas">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--folio">Cómo se lee este expediente</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <div class="sp-vinculo">
+        <h2 class="sp-capa-titulo" data-sp-revela="subir">Cinco capas que <em>se sostienen entre sí</em></h2>
+        <p class="sp-vinculo__hilo" data-sp-revela="subir" style="--sp-demora:120ms">
+          Ninguna capa explica todo sola. La ley decide quién paga; las instituciones,
+          a quién se castiga; el mercado, cuánto cuesta vivir; la escuela y la costumbre,
+          qué parece normal. Lo que resulta es la realidad que se vive.
+        </p>
+        <div class="sp-vinculo__nodos" data-sp-escalona="90">
+          <button class="sp-nodo" type="button" data-sp-ir="capa-leyes">
+            <span class="sp-marca sp-marca--folio">Capa 01</span>
+            <strong>Las leyes</strong>
+            <p>Quién paga impuestos y quién se libra.</p>
+          </button>
+          <button class="sp-nodo" type="button" data-sp-ir="capa-instituciones">
+            <span class="sp-marca sp-marca--folio">Capa 02</span>
+            <strong>Las instituciones</strong>
+            <p>Quién investiga, quién vigila y qué pasa cuando no lo hacen.</p>
+          </button>
+          <button class="sp-nodo" type="button" data-sp-ir="capa-mercado">
+            <span class="sp-marca sp-marca--folio">Capa 03</span>
+            <strong>El mercado</strong>
+            <p>Cuánto cuesta lo básico y quién se queda con el sobreprecio.</p>
+          </button>
+          <button class="sp-nodo" type="button" data-sp-ir="capa-cultura">
+            <span class="sp-marca sp-marca--folio">Capa 04</span>
+            <strong>Escuela y costumbre</strong>
+            <p>Lo que se aprende y lo que se da por hecho.</p>
+          </button>
+          <button class="sp-nodo" type="button" data-sp-ir="capa-personas">
+            <span class="sp-marca sp-marca--folio">Capa 05</span>
+            <strong>Las personas</strong>
+            <p>Quién gana con que todo lo anterior siga igual.</p>
+          </button>
+          <button class="sp-nodo" type="button" data-sp-ir="jalisco">
+            <span class="sp-marca sp-marca--folio">Territorio</span>
+            <strong>Jalisco</strong>
+            <p>La misma máquina, con piezas propias.</p>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Cada cifra lleva su fuente al pie y en la lista final</span>
+      <span class="sp-estado sp-estado--confirmado">Documentado</span>
+      <span class="sp-estado sp-estado--proceso">Una sola fuente o por confirmar</span>
+    </div>
+  </section>
+
+  <!-- ============ CAPA 01 · LEYES ============ -->
+  <section class="sp-estacion" id="capa-leyes" data-folio="CAPA 01" data-rotulo="01 · Las leyes">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Capa 01</span>
+      <span class="sp-marca">Las leyes · el fisco</span>
+      <span class="sp-estado sp-estado--confirmado">Documentado</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <h2 class="sp-capa-titulo" data-sp-revela="subir">Un Estado que cobra poco <em>no puede repartir mucho</em></h2>
+      <div class="sp-cifras" data-sp-escalona="110">
+        <div>
+          <span class="sp-cifra__valor">18.3<span>%</span></span>
+          <span class="sp-cifra__pie">Del PIB recauda México en impuestos (2024). Es su nivel más alto en 20 años.</span>
+        </div>
+        <div>
+          <span class="sp-cifra__valor">34.1<span>%</span></span>
+          <span class="sp-cifra__pie">Es el promedio de los países de la OCDE. México cobra casi la mitad.</span>
+        </div>
+        <div>
+          <span class="sp-cifra__valor">0</span>
+          <span class="sp-cifra__pie">Impuestos a la herencia. Una fortuna pasa de padres a hijos sin pagar por ello.</span>
+        </div>
+      </div>
+      <p class="sp-texto" data-sp-revela="subir">
+        Con poca recaudación, el Estado depende del petróleo y de la deuda. Lo que no
+        se cobra simplemente no se gasta: en hospitales, escuelas y policías de investigación.
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: OCDE, Estadísticas tributarias en América Latina y el Caribe</span>
+      <button class="sp-marca sp-marca--sello" data-sp-ir="condonaciones" style="background:none;border:0;cursor:pointer;font:inherit">Ver a quién se le perdonó →</button>
+    </div>
+  </section>
+
+  <!-- ============ CAPA 01 · CONDONACIONES ============ -->
+  <section class="sp-estacion" id="condonaciones" data-folio="CAPA 01" data-rotulo="Lo que se perdonó">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca">Dato de la capa 01</span>
+      <span class="sp-marca sp-marca--folio">2007–2018</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <p class="sp-dato-grande" data-sp-revela="subir">
+        <span class="sp-dato-grande__valor">400,902<small> MDP</small></span>
+        <span class="sp-dato-grande__glosa">
+          En impuestos condonados por el SAT en dos sexenios. Solo 108 contribuyentes,
+          cada uno con más de 400 millones perdonados, se quedaron con el 54&nbsp;%.
+          En 2019 se prohibió en la Constitución. La regla se cambió; lo perdonado no regresó.
+        </span>
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: SAT (Margarita Ríos-Farjat, mayo 2019) · Fundar, «Privilegios fiscales»</span>
+      <span class="sp-estado sp-estado--confirmado">Cifra oficial</span>
+    </div>
+  </section>
+
+  <!-- ============ CAPA 01 · LITIGAR ============ -->
+  <section class="sp-estacion" id="litigio" data-folio="CAPA 01" data-rotulo="Litigar para no pagar">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Caso</span>
+      <span class="sp-marca">Grupo Salinas · SAT</span>
+      <span class="sp-estado sp-estado--confirmado">Documentado</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <div class="sp-caso">
+        <span class="sp-objeto" style="--sp-objeto-tam:8rem" data-sp-revela="escala">
+          <svg viewBox="0 0 120 120"><use href="#sp-sello"/></svg>
+        </span>
+        <div>
+          <h2 class="sp-caso__titulo" data-sp-revela="subir">Dos décadas de amparos <em>también son una tasa</em></h2>
+          <p class="sp-caso__linea" data-sp-revela="subir" style="--sp-demora:120ms">
+            En noviembre de 2025 la Suprema Corte desechó los amparos de Elektra y TV Azteca.
+            En enero de 2026, Grupo Salinas pactó con el SAT pagar 32,132 millones, en parcialidades
+            hasta julio de 2027. Lo que se discutía tras el fallo superaba los 48 mil millones.
+            Quien puede pagar abogados durante veinte años paga tarde y paga menos. Un asalariado
+            no puede: su ISR se retiene antes de que vea su sueldo.
+          </p>
+          <div class="sp-caso__tiras" data-sp-revela="subir" style="--sp-demora:220ms">
+            <span class="sp-marca">$32,132 MDP pactados</span>
+            <span class="sp-marca">≈$13,980 MDP pagados a mayo 2026</span>
+            <span class="sp-marca">18 mensualidades</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: SAT vía Bloomberg Línea, Expansión, Milenio, Vanguardia</span>
+      <span class="sp-estado sp-estado--proceso">El desglose de la reducción no consta en lo revisado</span>
+    </div>
+  </section>
+
+  <!-- ============ CAPA 02 · INSTITUCIONES ============ -->
+  <section class="sp-estacion" id="capa-instituciones" data-folio="CAPA 02" data-rotulo="02 · Las instituciones">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Capa 02</span>
+      <span class="sp-marca">Las instituciones · la justicia</span>
+      <span class="sp-estado sp-estado--confirmado">Cifra oficial</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <p class="sp-dato-grande" data-sp-revela="subir">
+        <span class="sp-dato-grande__valor">93.4<small> de 100</small></span>
+        <span class="sp-dato-grande__glosa">
+          Delitos que en 2025 no se denunciaron o no llegaron a una carpeta de investigación.
+          Para el Estado, nunca ocurrieron. Un sistema que no registra el delito
+          tampoco tiene que resolverlo.
+        </span>
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: INEGI, ENVIPE 2026 (cifra negra nacional)</span>
+      <button class="sp-marca sp-marca--sello" data-sp-ir="contrapesos" style="background:none;border:0;cursor:pointer;font:inherit">Ver quién vigila al que manda →</button>
+    </div>
+  </section>
+
+  <!-- ============ CAPA 02 · CONTRAPESOS ============ -->
+  <section class="sp-estacion" id="contrapesos" data-folio="CAPA 02" data-rotulo="Los contrapesos">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca">Capa 02</span>
+      <span class="sp-marca sp-marca--folio">Diciembre 2024 – junio 2025</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <h2 class="sp-capa-titulo" data-sp-revela="subir">Menos árbitros, <em>menos preguntas</em></h2>
+      <div class="sp-cifras" data-sp-escalona="110">
+        <div>
+          <span class="sp-cifra__valor">7</span>
+          <span class="sp-cifra__pie">Órganos autónomos extinguidos por decreto (DOF, diciembre de 2024): entre ellos INAI, Cofece, IFT y Coneval. La mayoría de sus funciones quedó en dependencias del Ejecutivo.</span>
+        </div>
+        <div>
+          <span class="sp-cifra__valor">13<span>%</span></span>
+          <span class="sp-cifra__pie">Participación en la primera elección judicial (1 de junio de 2025). Con ese voto se renovó la Suprema Corte.</span>
+        </div>
+      </div>
+      <p class="sp-texto" data-sp-revela="subir">
+        <strong>Lectura de Spoiler:</strong> un contrapeso no sirve para estorbar a un partido;
+        sirve para que cualquiera que gobierne tenga que dar explicaciones.
+        Cuando el que vigila depende del vigilado, gana el que tiene el poder
+        —hoy uno, mañana otro—. Pierde quien pide información y no la recibe.
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: DOF, diciembre de 2024 · INE, cómputos de la elección judicial 2025</span>
+      <span class="sp-estado sp-estado--confirmado">Hechos documentados · la lectura es análisis</span>
+    </div>
+  </section>
+
+  <!-- ============ CAPA 03 · MERCADO ============ -->
+  <section class="sp-estacion" id="capa-mercado" data-folio="CAPA 03" data-rotulo="03 · El mercado">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Capa 03</span>
+      <span class="sp-marca">El mercado · lo básico</span>
+      <span class="sp-estado sp-estado--confirmado">Estudio oficial</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <p class="sp-dato-grande" data-sp-revela="subir">
+        <span class="sp-dato-grande__valor">31<small> de cada 100</small></span>
+        <span class="sp-dato-grande__glosa">
+          Pesos que pierden los hogares más pobres por pagar de más en mercados con
+          poca competencia: tortilla, pollo, huevo, leche, medicinas, transporte.
+          Es casi cinco veces lo que pierden los hogares más ricos. El sobreprecio
+          lo cobra quien controla el mercado.
+        </span>
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: Cofece, «Poder de mercado y bienestar» (2016, datos ENIGH 2014)</span>
+      <span class="sp-estado sp-estado--proceso">Dato antiguo · la Cofece ya no existe para actualizarlo</span>
+    </div>
+  </section>
+
+  <!-- ============ CAPA 03 · COMPRAS PÚBLICAS ============ -->
+  <section class="sp-estacion" id="compras" data-folio="CAPA 03" data-rotulo="Comprar sin concurso">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca">Capa 03</span>
+      <span class="sp-marca sp-marca--folio">Compras del gobierno federal · 2023</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <p class="sp-dato-grande" data-sp-revela="subir">
+        <span class="sp-dato-grande__valor">77<small> %</small></span>
+        <span class="sp-dato-grande__glosa">
+          De las compras federales se asignaron sin concurso: 130 mil adjudicaciones directas
+          de casi 168 mil procedimientos. En dinero fueron 136 mil millones, una quinta parte
+          del gasto. En 2020,
+          el 43&nbsp;% de todo el gasto en compras se fue por esa vía. La excepción se volvió costumbre.
+        </span>
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: IMCO, Índice de Riesgos de Corrupción 2024 · Expansión (2020)</span>
+      <span class="sp-estado sp-estado--confirmado">Mide riesgo, no prueba delito</span>
+    </div>
+  </section>
+
+  <!-- ============ CAPA 04 · ESCUELA Y COSTUMBRE ============ -->
+  <section class="sp-estacion" id="capa-cultura" data-folio="CAPA 04" data-rotulo="04 · Escuela y costumbre">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Capa 04</span>
+      <span class="sp-marca">Escuela · trabajo · costumbre</span>
+      <span class="sp-estado sp-estado--confirmado">Documentado</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <h2 class="sp-capa-titulo" data-sp-revela="subir">Lo que se aprende <em>antes de votar</em></h2>
+      <div class="sp-cifras" data-sp-escalona="110">
+        <div>
+          <span class="sp-cifra__valor">66<span>%</span></span>
+          <span class="sp-cifra__pie">De los estudiantes de 15 años no alcanza el nivel básico de matemáticas (PISA 2022). Solo 2 de cada mil llegan a nivel alto.</span>
+        </div>
+        <div>
+          <span class="sp-cifra__valor">55.1<span>%</span></span>
+          <span class="sp-cifra__pie">De quienes trabajan lo hacen en la informalidad: sin seguro, sin pensión, sin contrato (2.º trimestre de 2026).</span>
+        </div>
+      </div>
+      <p class="sp-texto" data-sp-revela="subir">
+        <strong>Lectura de Spoiler:</strong> la costumbre es la capa que no necesita
+        ley. Si denunciar no sirve, la gente deja de denunciar. Si el seguro social
+        nunca llega, el trabajo informal parece normal. Si la escuela no enseña a
+        leer un número, una cifra oficial no convence a nadie. Así el sistema se
+        reproduce solo, sin que nadie tenga que ordenarlo.
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: OCDE / IMCO (PISA 2022) · INEGI, ENOE vía IIEG · INE</span>
+      <span class="sp-estado sp-estado--proceso">Informalidad: confirmar en tabulado INEGI</span>
+    </div>
+  </section>
+
+  <!-- ============ CAPA 05 · PERSONAS ============ -->
+  <section class="sp-estacion" id="capa-personas" data-folio="CAPA 05" data-rotulo="05 · Las personas">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Capa 05</span>
+      <span class="sp-marca">La cima</span>
+      <span class="sp-estado sp-estado--confirmado">Documentado</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <p class="sp-dato-grande" data-sp-revela="subir">
+        <span class="sp-dato-grande__valor">22</span>
+        <span class="sp-dato-grande__glosa">
+          Personas en México con más de mil millones de dólares (noviembre de 2025).
+          Juntas suman 219 mil millones de dólares, unos 3.9 billones de pesos.
+          Nunca habían sido tantas ni habían tenido tanto. El 1&nbsp;% más rico
+          concentra el 40&nbsp;% de la riqueza privada del país.
+        </span>
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: Oxfam México, «Oligarquía o democracia» (enero 2026), con datos de Forbes</span>
+      <button class="sp-marca sp-marca--sello" data-sp-ir="beneficiados" style="background:none;border:0;cursor:pointer;font:inherit">Ver quién gana con cada regla →</button>
+    </div>
+  </section>
+
+  <!-- ============ BENEFICIADOS ============ -->
+  <section class="sp-estacion sp-estacion--larga" id="beneficiados" data-folio="VÍNCULO" data-rotulo="Quién gana">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--folio">El vínculo entre las capas</span>
+      <span class="sp-marca">México</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <div class="sp-vinculo">
+        <h2 class="sp-capa-titulo" data-sp-revela="subir" style="max-width:22ch">Cada regla tiene <em>un beneficiario</em></h2>
+        <p class="sp-vinculo__hilo" data-sp-revela="subir" style="--sp-demora:120ms">
+          Aquí no se acusa a nadie de un delito. Se señala quién obtiene ventaja de
+          una regla que existe y es pública. Que algo sea legal no lo hace neutral.
+        </p>
+        <div class="sp-vinculo__nodos" data-sp-escalona="90">
+          <div class="sp-nodo sp-nodo--fijo">
+            <span class="sp-marca sp-marca--folio">Grandes fortunas</span>
+            <strong>Slim, Larrea, Baillères y otros 19</strong>
+            <p>Carlos Slim: alrededor de 107 mil millones de dólares (2025). Germán Larrea (Grupo México) multiplicó su fortuna 2.4 veces desde 2020.</p>
+            <p class="sp-regla">Regla: sin impuesto a la herencia ni a la riqueza · mercados concentrados</p>
+          </div>
+          <div class="sp-nodo sp-nodo--fijo">
+            <span class="sp-marca sp-marca--folio">Grandes contribuyentes</span>
+            <strong>108 contribuyentes</strong>
+            <p>Se quedaron con 54&nbsp;% de los 400,902 millones condonados entre 2007 y 2018. Otras 201 empresas se ampararon para que no se publicaran sus nombres.</p>
+            <p class="sp-regla">Regla: condonación discrecional (prohibida desde 2019) · amparo fiscal</p>
+          </div>
+          <div class="sp-nodo sp-nodo--fijo">
+            <span class="sp-marca sp-marca--folio">Partidos políticos</span>
+            <strong>7,737 millones en 2026</strong>
+            <p>Financiamiento público federal a los partidos nacionales en un año sin elección federal. Morena recibe la porción más grande, cerca de un tercio, por su votación.</p>
+            <p class="sp-regla">Regla: la fórmula constitucional de financiamiento</p>
+          </div>
+          <div class="sp-nodo sp-nodo--fijo">
+            <span class="sp-marca sp-marca--folio">Proveedores sin concurso</span>
+            <strong>130 mil adjudicaciones directas</strong>
+            <p>Solo en compras federales de 2023. Quien ya conoce a quien firma, compite con ventaja.</p>
+            <p class="sp-regla">Regla: excepciones a la licitación en la ley de adquisiciones</p>
+          </div>
+          <div class="sp-nodo sp-nodo--fijo">
+            <span class="sp-marca sp-marca--folio">Crimen organizado</span>
+            <strong>Los que operan donde nadie investiga</strong>
+            <p>Con 93 de cada 100 delitos fuera del sistema, el costo de delinquir es casi cero.</p>
+            <p class="sp-regla">Regla no escrita: la cifra negra y la impunidad</p>
+          </div>
+          <div class="sp-nodo sp-nodo--fijo">
+            <span class="sp-marca sp-marca--folio">Quien gobierna</span>
+            <strong>El poder en turno, sea quien sea</strong>
+            <p>Sin INAI ni Cofece autónomos, la transparencia y la competencia económica quedan en manos del propio Ejecutivo.</p>
+            <p class="sp-regla">Regla: reforma de extinción de órganos autónomos (2024)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuentes: Oxfam México · SAT / Expansión 2019 · INE · IMCO · INEGI · DOF</span>
+      <span class="sp-estado sp-estado--confirmado">6 de 6 con fuente pública</span>
+    </div>
+  </section>
+
+  <!-- ============ CONTRAPESO HONESTO ============ -->
+  <section class="sp-estacion" id="se-movio" data-folio="CONTRASTE" data-rotulo="Lo que sí se movió">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Contraste</span>
+      <span class="sp-marca">2018 – 2024</span>
+      <span class="sp-estado sp-estado--confirmado">Cifra oficial</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <h2 class="sp-capa-titulo" data-sp-revela="subir">La base se movió. <em>La cima, no se tocó.</em></h2>
+      <div class="sp-cifras" data-sp-escalona="110">
+        <div>
+          <span class="sp-cifra__valor">41.9<span>→</span>29.6<span>%</span></span>
+          <span class="sp-cifra__pie">Población en pobreza multidimensional, 2018 a 2024. Hoy son 38.5 millones de personas.</span>
+        </div>
+        <div>
+          <span class="sp-cifra__valor">+129<span>%</span></span>
+          <span class="sp-cifra__pie">Poder de compra que recuperó el salario mínimo de 2018 a octubre de 2025, según Conasami.</span>
+        </div>
+        <div>
+          <span class="sp-cifra__valor">+30<span>%</span></span>
+          <span class="sp-cifra__pie">Casi eso creció la riqueza del 1&nbsp;% más rico entre 2018 y 2024, con una economía que creció menos de 2&nbsp;% al año.</span>
+        </div>
+      </div>
+      <p class="sp-texto" data-sp-revela="subir">
+        La prueba de que la matrix se puede cambiar es que una regla —el salario
+        mínimo— se cambió y la pobreza bajó. La prueba de que hay partes intocables
+        es que nadie cambió la otra: cómo se cobra arriba.
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: INEGI, Pobreza multidimensional 2024 · Conasami · Oxfam México</span>
+      <span class="sp-estado sp-estado--confirmado">Documentado</span>
+    </div>
+  </section>
+
+  <!-- ============ JALISCO · APERTURA ============ -->
+  <section class="sp-estacion" id="jalisco" data-folio="SP-2026-JAL" data-rotulo="Jalisco">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Territorio</span>
+      <span class="sp-marca sp-marca--folio">SP-2026-JAL</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <span class="sp-objeto sp-objeto--suelto"><svg viewBox="0 0 120 120"><use href="#sp-sello"/></svg></span>
+      <h2 class="sp-enunciado" data-sp-titulo="100" style="max-width:12ch">Jalisco: la misma máquina, <em>con piezas propias</em></h2>
+      <div class="sp-esquinas">
+        <p class="sp-marca" data-sp-revela="subir">Menos pobre que el promedio: 18.6&nbsp;% contra 29.6&nbsp;%</p>
+        <p class="sp-marca sp-marca--folio" data-sp-revela="subir">Más impune y con más desaparecidos que casi todos</p>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: INEGI, Pobreza 2024 (Jalisco: 1.62 millones de personas)</span>
+      <span class="sp-estado sp-estado--confirmado">Cifra oficial</span>
+    </div>
+  </section>
+
+  <!-- ============ JALISCO · DESAPARECIDOS ============ -->
+  <section class="sp-estacion" id="jal-desaparecidos" data-folio="SP-2026-JAL" data-rotulo="Los que no están">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca">Jalisco</span>
+      <span class="sp-marca sp-marca--folio">Registro Nacional de Personas Desaparecidas</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <p class="sp-dato-grande" data-sp-revela="subir">
+        <span class="sp-dato-grande__valor">13,635</span>
+        <span class="sp-dato-grande__glosa">
+          Personas desaparecidas y no localizadas en Jalisco según el registro federal
+          (agosto de 2026). El registro estatal dice 16,192. Jalisco fue primer lugar
+          nacional en los dos sexenios anteriores. Que la cifra dependa del registro que
+          consultes también es parte del sistema: lo que no se cuenta igual no se busca.
+        </span>
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: RNPDNO vía El Financiero (6/08/2026) · REPD Jalisco · TResearch vía Crónica</span>
+      <span class="sp-estado sp-estado--proceso">Registros no conciliados</span>
+    </div>
+  </section>
+
+  <!-- ============ JALISCO · TEUCHITLÁN ============ -->
+  <section class="sp-estacion" id="jal-teuchitlan" data-folio="SP-2026-JAL" data-rotulo="Teuchitlán">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Caso</span>
+      <span class="sp-marca">Rancho Izaguirre · Teuchitlán</span>
+      <span class="sp-estado sp-estado--confirmado">Documentado</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <div class="sp-caso">
+        <span class="sp-objeto" style="--sp-objeto-tam:8rem" data-sp-revela="escala">
+          <svg viewBox="0 0 120 120"><use href="#sp-sello"/></svg>
+        </span>
+        <div>
+          <h2 class="sp-caso__titulo" data-sp-revela="subir">No lo encontró el Estado. <em>Lo encontraron las buscadoras.</em></h2>
+          <p class="sp-caso__linea" data-sp-revela="subir" style="--sp-demora:120ms">
+            En marzo de 2025 un colectivo de búsqueda entró a un rancho que las autoridades
+            ya habían intervenido en 2024. La FGR confirmó que era un centro de
+            reclutamiento y adiestramiento forzoso del CJNG; hay 47 detenidos. La CNDH acreditó
+            omisiones de la fiscalía estatal y la fiscalía anticorrupción investiga a 12 funcionarios.
+          </p>
+          <div class="sp-caso__tiras" data-sp-revela="subir" style="--sp-demora:220ms">
+            <span class="sp-marca">47 detenidos</span>
+            <span class="sp-marca">12 funcionarios investigados</span>
+            <span class="sp-marca sp-marca--sello">Omisiones acreditadas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: FGR (abril 2025, marzo 2026) · CNDH · El Imparcial, El Financiero</span>
+      <span class="sp-estado sp-estado--proceso">Los colectivos disputan la versión oficial sobre exterminio</span>
+    </div>
+  </section>
+
+  <!-- ============ JALISCO · ECONOMÍA CRIMINAL ============ -->
+  <section class="sp-estacion" id="jal-cjng" data-folio="SP-2026-JAL" data-rotulo="El negocio sigue">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca">Jalisco</span>
+      <span class="sp-marca sp-marca--folio">Puerto Vallarta · Bahía de Banderas</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <h2 class="sp-capa-titulo" data-sp-revela="subir">Cae el jefe. <em>La empresa sigue facturando.</em></h2>
+      <p class="sp-texto" data-sp-revela="subir">
+        El 22 de febrero de 2026 la Defensa confirmó la muerte de Nemesio Oseguera,
+        «El Mencho», en un operativo en Tapalpa. Ese mismo mes, el Tesoro de Estados Unidos
+        sancionó a un complejo turístico de Puerto Vallarta y a su red por fraude de
+        tiempo compartido para el CJNG, un negocio que, según el Tesoro, el cártel controla
+        desde alrededor de 2012. Ya son más de 70 personas y empresas sancionadas por ese esquema.
+      </p>
+      <p class="sp-texto" data-sp-revela="subir">
+        <strong>Lectura de Spoiler:</strong> el crimen organizado no vive solo de la droga.
+        Vive de empresas legales en apariencia, notarios, contadores y autoridades que no
+        preguntan. Esa parte de la red casi nunca se procesa en México: la sanciona otro país.
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: Sedena (22/02/2026) · Departamento del Tesoro de EUA / OFAC · Forbes México</span>
+      <span class="sp-estado sp-estado--confirmado">Hechos documentados · la lectura es análisis</span>
+    </div>
+  </section>
+
+  <!-- ============ JALISCO · IMPUNIDAD ============ -->
+  <section class="sp-estacion" id="jal-impunidad" data-folio="SP-2026-JAL" data-rotulo="Impunidad en Jalisco">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca">Jalisco</span>
+      <span class="sp-marca sp-marca--folio">Justicia penal</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <div class="sp-cifras" data-sp-escalona="110">
+        <div>
+          <span class="sp-cifra__valor">91.7<span>%</span></span>
+          <span class="sp-cifra__pie">Cifra negra en Jalisco: delitos de 2024 que no se denunciaron o no se investigaron.</span>
+        </div>
+        <div>
+          <span class="sp-cifra__valor">97.8<span>%</span></span>
+          <span class="sp-cifra__pie">Índice de impunidad de Jalisco en 2024, el más alto del país según México Evalúa.</span>
+        </div>
+      </div>
+      <p class="sp-texto" data-sp-revela="subir">
+        De lo poco que se denuncia, casi nada termina resuelto. En Jalisco, delinquir
+        es una apuesta que casi siempre se gana.
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: INEGI, ENVIPE 2025 (vía MIDE Jalisco) · México Evalúa, «Radiografía de la impunidad 2024»</span>
+      <span class="sp-estado sp-estado--proceso">97.8&nbsp;%: confirmar en el informe original</span>
+    </div>
+  </section>
+
+  <!-- ============ JALISCO · CIUDAD ============ -->
+  <section class="sp-estacion" id="jal-ciudad" data-folio="SP-2026-JAL" data-rotulo="La ciudad que expulsa">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca">Jalisco</span>
+      <span class="sp-marca sp-marca--folio">Zona Metropolitana de Guadalajara</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <h2 class="sp-capa-titulo" data-sp-revela="subir">El suelo también <em>tiene dueño</em></h2>
+      <div class="sp-cifras" data-sp-escalona="110">
+        <div>
+          <span class="sp-cifra__valor">+110<span>%</span></span>
+          <span class="sp-cifra__pie">Subió la renta en la colonia Americana de 2015 a 2025. La venta subió 120&nbsp;%.</span>
+        </div>
+        <div>
+          <span class="sp-cifra__valor">377<span> MDP</span></span>
+          <span class="sp-cifra__pie">Como mínimo, gastó el gobierno de Jalisco del Fideicomiso Mundial 2026 para cumplir con la FIFA.</span>
+        </div>
+        <div>
+          <span class="sp-cifra__valor">46.5<span>%</span></span>
+          <span class="sp-cifra__pie">Informalidad en Jalisco (2.º trimestre de 2026). Menos que el país, pero casi la mitad.</span>
+        </div>
+      </div>
+      <p class="sp-texto" data-sp-revela="subir">
+        <strong>Lectura de Spoiler:</strong> cuando el gasto público embellece una zona, sube
+        el valor del suelo. Gana quien ya era dueño; quien renta se va a la periferia.
+        Sin una regla que capture esa plusvalía para la ciudad, la obra pública se vuelve
+        un subsidio para propietarios.
+      </p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Fuente: Propiedades.com vía Líder Empresarial · Grupo Animal · IIEG con datos ENOE</span>
+      <span class="sp-estado sp-estado--proceso">Cifras de una sola fuente cada una</span>
+    </div>
+  </section>
+
+  <!-- ============ LO QUE NO CONSTA ============ -->
+  <section class="sp-estacion sp-estacion--larga" id="no-consta" data-folio="PENDIENTE" data-rotulo="Lo que no consta">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Lo que no consta</span>
+      <span class="sp-estado sp-estado--negado">Sin documento todavía</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <h2 class="sp-capa-titulo" data-sp-revela="subir">Lo que todavía <em>no podemos afirmar</em></h2>
+      <ul class="sp-noconsta" data-sp-escalona="90">
+        <li>Quiénes son los principales proveedores del gobierno de Jalisco en 2025 y 2026, y qué parte se les adjudicó sin concurso. No encontramos una cifra pública actualizada.</li>
+        <li>Quién ganó los contratos de obra del Mundial en Guadalajara. Los montos que circulan no coinciden entre sí.</li>
+        <li>Los nombres de los 201 contribuyentes que se ampararon para no aparecer en la lista de condonaciones.</li>
+        <li>Cómo se calculó la reducción del adeudo de Grupo Salinas entre lo que se discutía y lo que se pactó.</li>
+        <li>La cifra única de personas desaparecidas en Jalisco: los registros estatal y federal no están conciliados.</li>
+      </ul>
+      <p class="sp-texto" data-sp-revela="subir">Cada línea es un expediente por abrir.</p>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">«No consta» es una respuesta válida</span>
+      <span class="sp-marca sp-marca--folio">5 pendientes</span>
+    </div>
+  </section>
+
+  <!-- ============ FUENTES ============ -->
+  <section class="sp-estacion sp-estacion--larga" id="fuentes" data-folio="FUENTES" data-rotulo="Fuentes">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--folio">Fuentes</span>
+      <span class="sp-marca">Revisadas al 1 de diciembre de 2026</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <ul class="sp-fuentes">
+        <li><b>Capa 01</b><a href="https://www.eluniversal.com.mx/cartera/mexico-aumenta-recaudacion-fiscal-en-la-region-ocde-reporta-crecimiento-moderado-en-america-latina/">OCDE: recaudación de México 18.3&nbsp;% del PIB en 2024 (El Universal)</a> · <a href="https://www.publimetro.com.mx/noticias/2026/05/06/mexico-recauda-menos-que-el-caribe-ocde-exhibe-rezago-fiscal/">promedio OCDE 34.1&nbsp;% (Publimetro)</a> · <a href="https://www.oecd.org/es/publications/2025/05/revenue-statistics-in-latin-america-and-the-caribbean-2025_2922daa3.html">OCDE, Revenue Statistics in LAC</a></li>
+        <li><b>Capa 01</b><a href="https://idconline.mx/fiscal-contable/2019/05/21/a-quienes-condonaron-impuestos-en-sexenios-anteriores">Condonaciones 2007–2018: 400,902 mdp (IDC)</a> · <a href="https://expansion.mx/empresas/2019/10/02/172335-mdp-condonaciones-pero-faltan-200-empresas-amparadas">Fundar y empresas amparadas (Expansión)</a> · <a href="https://www.fundar.org.mx/mexico/pdf/PrivilegiosFis.pdf">Fundar, Privilegios fiscales</a></li>
+        <li><b>Capa 01</b><a href="https://www.bloomberglinea.com/latinoamerica/mexico/salinas-pliego-pagara-mxn32132-millones-por-adeudos-al-sat-tras-dos-decadas-de-litigios/">Grupo Salinas pagará 32,132 mdp (Bloomberg Línea)</a> · <a href="https://politica.expansion.mx/mexico/2026/01/29/salinas-pliego-acepta-pagar-su-deuda-millonaria-con-el-sat">Expansión</a> · <a href="https://vanguardia.com.mx/noticias/mexico/da-corte-reves-a-ricardo-salinas-pliego-elektra-debera-pagar-33-mil-306-mdp-de-impuestos-CK18120174">fallo de la Corte (Vanguardia)</a> · <a href="https://zetatijuana.com/2026/05/grupo-salinas-acumula-13-mil-979-millones-de-pesos-pagados-al-sat-en-parcialidades/">13,979 mdp pagados (Zeta)</a></li>
+        <li><b>Capa 02</b><a href="https://inegi.org.mx/contenidos/saladeprensa/boletines/2026/envipe/ENVIPE2026_RR.pdf">INEGI, ENVIPE 2026</a> · <a href="https://www.infobae.com/mexico/2024/12/21/publican-en-el-dof-reforma-que-desaparece-a-7-organismos-autonomos/">Decreto que extingue 7 órganos autónomos (Infobae)</a> · <a href="https://politica.expansion.mx/mexico/2025/06/01/ine-estima-entre-12-57-y-13-32-de-participacion-en-eleccion-judicial">Participación en la elección judicial (Expansión)</a></li>
+        <li><b>Capa 03</b><a href="https://aaradill.github.io/estudio_cofece_poder_de_mercado_sept_2016.pdf">Cofece, Poder de mercado y bienestar (2016)</a> · <a href="https://www.excelsior.com.mx/dinero/sobreprecios-hacen-hoyo-en-el-bolsillo-alertan-falta-de-competencia/1271341">Excélsior</a></li>
+        <li><b>Capa 03</b><a href="https://imco.org.mx/wp-content/uploads/2024/12/ReporteIRC.pdf">IMCO, Índice de Riesgos de Corrupción 2024</a> · <a href="https://expansion.mx/economia/2021/08/17/gobierno-federal-adjudicaciones-directas-205-195-mdp-2020">Adjudicaciones directas 2020 (Expansión)</a></li>
+        <li><b>Capa 04</b><a href="https://imco.org.mx/pisa-2022-dos-de-cada-tres-estudiantes-en-mexico-no-alcanzan-el-nivel-basico-de-aprendizajes-en-matematicas/">IMCO, PISA 2022</a> · <a href="https://www.oecd.org/pisa/publications/Countrynote_MEX_Spanish.pdf">OCDE, nota de país</a> · <a href="https://iieg.jalisco.gob.mx/acervo/portal/reportes/2026/08/boletin_economico_iieg_jalisco_agosto_2026.pdf">IIEG, boletín agosto 2026 (informalidad)</a></li>
+        <li><b>Capa 05</b><a href="https://expansion.mx/economia/2026/01/19/oxfam-los-ultrarricos-tienen-4-000-veces-mas-probabilidades-de-ocupar-un-cargo-politico">Oxfam México, Oligarquía o democracia (Expansión)</a> · <a href="https://www.xataka.com.mx/otros-1/millonarios-mexicanos-ricos-que-nunca-casi-40-millones-viven-carencias">Xataka</a> · <a href="https://grupoanimal.mx/politica/ine-alza-financiamiento-partidos-2026">INE, financiamiento 2026 (Grupo Animal)</a></li>
+        <li><b>Contraste</b><a href="https://www.nmas.com.mx/nacional/porcentaje-inegi-pobreza-mexico-2025-cuantas-personas-viven-esta-situacion-cifra/">INEGI, pobreza 2024 (N+)</a> · <a href="https://www.liderempresarial.com/bajo-la-pobreza-en-jalisco/">Pobreza en Jalisco 2024 (Líder Empresarial)</a> · <a href="https://mexicocomovamos.mx/wp-content/uploads/2025/12/InfografiaMCV_SalarioMinimo_2026.pdf">México, ¿cómo vamos?, salario mínimo</a></li>
+        <li><b>Jalisco</b><a href="https://www.elfinanciero.com.mx/estados/2026/08/06/jalisco-acumula-26-investigaciones-por-la-desaparicion-de-jovenes-en-un-solo-mes/">Desaparecidos en Jalisco (El Financiero)</a> · <a href="https://www.cronica.com.mx/jalisco/guadalajara/2026/07/28/jalisco-sale-del-primer-lugar-nacional-en-personas-desaparecidas-ahora-ocupa-el-noveno-sitio/">TResearch (Crónica)</a> · <a href="https://www.milenio.com/policia/jalisco-sostiene-baja-denuncias-desaparicion-cifras-federales">Discrepancia de registros (Milenio)</a></li>
+        <li><b>Jalisco</b><a href="https://zetatijuana.com/2026/03/fgr-confirma-rancho-izaguirre-era-campo-de-adiestramiento-del-cjng-cndh-acredita-omisiones-de-fiscalia-jalisciense/">FGR y CNDH sobre Rancho Izaguirre (Zeta)</a> · <a href="https://www.elfinanciero.com.mx/nacional/2025/04/29/rancho-en-teuchitlan-si-era-centro-de-adiestramiento-pero-no-crematorio-afirma-gertz-manero/">FGR, abril 2025 (El Financiero)</a> · <a href="https://www.elimparcial.com/mexico/2026/04/14/fgr-informa-avances-en-investigacion-del-rancho-izaguirre-en-jalisco-predio-vinculado-a-presunto-campo-de-adiestramiento-criminal-y-bajo-analisis-pericial/">El Imparcial</a></li>
+        <li><b>Jalisco</b><a href="https://www.nmas.com.mx/nacional/el-mencho-es-abatido-jalisco-gobierno-mexico-confirma-muerte-nemesio-oseguera-lider-cjng/">Defensa confirma muerte de «El Mencho» (N+)</a> · <a href="https://www.elfinanciero.com.mx/mundo/2026/02/19/eu-debilita-al-cjng-tesoro-de-eu-sanciona-a-complejo-turistico-de-puerto-vallarta/">Tesoro sanciona complejo en Puerto Vallarta (El Financiero)</a> · <a href="https://politica.expansion.mx/presidencia/2025/08/13/tesoro-de-eu-sanciona-a-red-del-cjng-ligada-con-fraudes-en-tiempos-compartidos">sanciones de agosto 2025 (Expansión)</a></li>
+        <li><b>Jalisco</b><a href="https://mide.jalisco.gob.mx/mide/reporte/ficha_indicador/2057">MIDE Jalisco, cifra negra</a> · <a href="https://www.elimparcial.com/mexico/2026/03/18/impunidad-en-mexico-alcanza-9923-de-los-delitos-revela-mexico-evalua/">México Evalúa, impunidad por estado (El Imparcial)</a></li>
+        <li><b>Jalisco</b><a href="https://www.liderempresarial.com/puede-guadalajara-repoblar-su-centro-sin-provocar-mas-gentrificacion/">Renta y venta en la Americana (Líder Empresarial)</a> · <a href="https://grupoanimal.mx/politica/mundial-2026-jalisco-costo-sede-guadalajara">Costo del Mundial para Jalisco (Grupo Animal)</a></li>
+      </ul>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Donde hay una sola fuente, lo marcamos en amarillo</span>
+      <span class="sp-estado sp-estado--confirmado">Sin datos inventados</span>
+    </div>
+  </section>
+
+  <!-- ============ CIERRE ============ -->
+  <section class="sp-estacion" id="cierre" data-folio="SP-2026-MX" data-rotulo="Cierre">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">El expediente sigue abierto</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <span class="sp-objeto sp-objeto--suelto"><svg viewBox="0 0 120 120"><use href="#sp-sello"/></svg></span>
+      <h2 class="sp-enunciado" data-sp-titulo="110" style="max-width:14ch">Parece natural. <em>Tiene artículos, fechas y firmas.</em></h2>
+      <div class="sp-esquinas">
+        <p class="sp-marca" data-sp-revela="subir">expedientes@spoilerpolitico.com</p>
+        <p class="sp-marca sp-marca--folio" data-sp-revela="subir">Recibimos documentos · protegemos a quien los manda</p>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Isaac Guzmán · Spoiler Político · spoilerpolitico.com</span>
+      <span class="sp-pista sp-marca"><kbd>Home</kbd> volver al inicio</span>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
