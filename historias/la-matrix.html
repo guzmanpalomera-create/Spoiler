@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cómo funciona la matrix y quién gana con ella — Spoiler Político</title>
+<title>Tú pagas y compites. Ellos, no. — Spoiler Político</title>
 <meta name="description" content="Cinco puertas por donde el dinero de todos se escapa hacia pocos, con nombres en México y Jalisco y el nivel de prueba de cada uno.">
 <meta name="author" content="Isaac Guzmán">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,6 +131,9 @@
   /* --- Cierre --- */
   .mx-pend{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;max-width:44rem}
   .mx-pend li{font-family:var(--sp-lectura);font-size:1rem;line-height:1.5;color:var(--sp-texto);padding-left:1.3rem;position:relative}
+  .mx-reglas{counter-reset:r}
+  .mx-reglas li{counter-increment:r}
+  .mx-reglas li::before{content:counter(r)!important}
   .mx-pend li::before{content:"—";position:absolute;left:0;color:var(--sp-sello-vivo)}
   details.mx-fuentes{max-width:var(--sp-ancho-escena);border-top:1px solid var(--sp-linea);padding-top:var(--sp-e2)}
   details.mx-fuentes summary{font-family:var(--sp-dato);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sp-folio);cursor:pointer;min-height:44px;display:flex;align-items:center}
@@ -170,6 +173,9 @@
   .mx-quien li > b small{font-family:var(--sp-dato);font-weight:400;font-size:.72rem;letter-spacing:.04em;color:var(--sp-texto-tenue)}
   .mx-quien p{margin:0;font-family:var(--sp-lectura);font-size:.97rem;line-height:1.5;color:var(--sp-texto)}
   .mx-quien p strong{color:var(--sp-papel-050)}
+  .mx-cita{margin:0;border-left:3px solid var(--sp-folio);padding:0 0 0 var(--sp-e3)}
+  .mx-cita p{margin:0;font-family:var(--sp-display);font-style:italic;font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.25;color:var(--sp-papel-050)}
+  .mx-cita footer{margin-top:1rem;font-family:var(--sp-dato);font-size:.72rem;letter-spacing:.04em;color:var(--sp-texto-tenue)}
   .mx-dato b{display:block;font-family:var(--sp-display);font-weight:400;font-size:clamp(3rem,8vw,5rem);line-height:.9;color:var(--sp-papel-050)}
   .mx-dato b small{font-size:.38em;color:var(--sp-sello-vivo)}
   .mx-dato span{display:block;margin-top:.6rem;font-family:var(--sp-lectura);font-size:1rem;line-height:1.5;color:var(--sp-texto-tenue);max-width:32rem}
@@ -217,19 +223,43 @@
       <span class="sp-marca">México · Jalisco · 1 de diciembre de 2026</span>
     </div>
     <div class="sp-estacion__cuerpo">
-      <h1 class="sp-enunciado" data-sp-titulo="90" style="max-width:15ch;font-size:clamp(2.6rem,6.6vw,5.4rem)">Cómo funciona la matrix <em>y quién gana con ella</em></h1>
-      <p class="sp-declamado" data-sp-revela="subir" style="--sp-demora:800ms;max-width:34ch;font-size:clamp(1.1rem,2.2vw,1.55rem)">
-        El dinero sale de todos, pasa por el gobierno y se escapa hacia unos cuantos por cinco puertas. Aquí están las puertas, y los nombres.
+      <h1 class="sp-enunciado" data-sp-titulo="90" style="max-width:15ch;font-size:clamp(2.6rem,6.6vw,5.4rem)">Tú pagas y compites. <em>Ellos, no.</em></h1>
+      <p class="sp-declamado" data-sp-revela="subir" style="--sp-demora:800ms;max-width:36ch;font-size:clamp(1.1rem,2.2vw,1.55rem)">
+        Cómo funciona la matrix en México y Jalisco: un sistema donde unos pocos no pagan, no compiten y no responden ante la ley. Y lo pagas tú.
       </p>
       <div class="mx-vivo" aria-live="off">
-        <div><b id="vivo-slim">$0</b><span>Lo que creció la fortuna de Carlos Slim desde que abriste esta página</span></div>
-        <div><b id="vivo-min">$0.00</b><span>Lo que ganó en el mismo tiempo alguien con salario mínimo</span></div>
+        <div><b id="vivo-a">$0</b><span>Lo que el gobierno federal gastó en compras sin concurso desde que abriste esta página</span></div>
+        <div><b id="vivo-b">$0</b><span>Lo que recibieron los partidos de dinero público en el mismo tiempo</span></div>
       </div>
       <p class="mx-firma">Por Isaac Guzmán</p>
     </div>
     <div class="sp-estacion__pie">
-      <span class="sp-marca">Ritmo de Slim: 273 dólares por segundo (Oxfam) · salario mínimo 2026: $315.04 al día</span>
+      <span class="sp-marca">Al ritmo de 2023: 136,240 millones al año sin concurso (IMCO) · partidos: 7,737 millones en 2026 (INE)</span>
       <span class="sp-pista sp-marca"><kbd>↓</kbd> sigue</span>
+    </div>
+  </section>
+
+  <!-- ============ 1b · NO ES DE IZQUIERDA ============ -->
+  <section class="sp-estacion" id="no-es-partido" data-folio="ANTES DE EMPEZAR" data-rotulo="Sin partido">
+    <div class="sp-estacion__ojo">
+      <span class="sp-marca sp-marca--sello">Antes de empezar</span>
+    </div>
+    <div class="sp-estacion__cuerpo">
+      <div class="mx-dos">
+        <div>
+          <h2 class="mx-t">Esto no es el libre mercado. <em>Es lo contrario.</em></h2>
+          <p class="mx-p" style="margin-top:var(--sp-e3)">Un mercado libre premia al que hace mejor las cosas. La matrix premia al que tiene al compadre en el gobierno: el contrato sin concurso, la concesión a 50 años, el impuesto perdonado, el expediente que nunca avanza.</p>
+          <p class="mx-p">Y no tiene partido. En este especial salen gobiernos del <strong>PAN, el PRI, Morena y Movimiento Ciudadano</strong>.</p>
+        </div>
+        <blockquote class="mx-cita">
+          <p>«Rara vez se reúne gente del mismo oficio, ni siquiera para divertirse, sin que la conversación termine en una conspiración contra el público o en alguna maniobra para subir los precios.»</p>
+          <footer>Adam Smith, padre del liberalismo económico · <i>La riqueza de las naciones</i>, 1776</footer>
+        </blockquote>
+      </div>
+    </div>
+    <div class="sp-estacion__pie">
+      <span class="sp-marca">Traducción de Spoiler Político del libro I, capítulo 10</span>
+      <span class="sp-pista sp-marca"><kbd>↓</kbd> el sistema en una pantalla</span>
     </div>
   </section>
 
@@ -240,19 +270,19 @@
       <span class="sp-marca">Todo el especial en una pantalla</span>
     </div>
     <div class="sp-estacion__cuerpo">
-      <h2 class="mx-t">El dinero de todos, <em>en tres pasos</em></h2>
+      <h2 class="mx-t">El sistema <em>en tres pasos</em></h2>
       <ol class="mx-circuito">
-        <li><b>1 · Tú pagas</b><span>IVA en lo que compras, ISR si tienes nómina, precios inflados en lo básico.</span></li>
-        <li><b>2 · El gobierno junta y reparte</b><span>Decide a quién cobrar, a quién contratar, a quién darle permisos y a quién castigar.</span></li>
-        <li class="fuga"><b>3 · Se escapa hacia pocos</b><span>Por cinco puertas que están en la ley o que nadie vigila.</span></li>
+        <li><b>1 · Tú cumples</b><span>Pagas IVA en lo que compras, ISR antes de ver tu sueldo y compites por clientes o por tu trabajo.</span></li>
+        <li><b>2 · El gobierno administra tu dinero</b><span>Decide a quién le cobra, a quién le compra, a quién le da permisos y a quién castiga.</span></li>
+        <li class="fuga"><b>3 · Unos pocos se saltan las reglas</b><span>Por cinco puertas que la ley deja abiertas o que nadie vigila.</span></li>
       </ol>
       <p class="mx-nota">Toca una puerta para ir a ella:</p>
       <div class="mx-puertas">
-        <button type="button" data-sp-ir="p1"><i>1</i><b>No se les cobra</b><span>Impuestos perdonados, litigados o que no existen</span></button>
-        <button type="button" data-sp-ir="p2"><i>2</i><b>Se les contrata</b><span>Obra y compras sin concurso o a la medida</span></button>
-        <button type="button" data-sp-ir="p3"><i>3</i><b>Se les entrega</b><span>Agua, trenes, minas y mercados sin competencia</span></button>
-        <button type="button" data-sp-ir="p4"><i>4</i><b>No se les vigila</b><span>Los árbitros que desaparecieron o nunca existieron</span></button>
-        <button type="button" data-sp-ir="p5"><i>5</i><b>No se les castiga</b><span>9 de cada 10 delitos jamás se investigan</span></button>
+        <button type="button" data-sp-ir="p1"><i>1</i><b>No pagan lo que tú pagas</b><span>Impuestos perdonados o atorados veinte años en tribunales</span></button>
+        <button type="button" data-sp-ir="p2"><i>2</i><b>Ganan sin competir</b><span>Contratos con tu dinero, sin concurso</span></button>
+        <button type="button" data-sp-ir="p3"><i>3</i><b>Se quedan con lo de todos</b><span>Agua, vías y mercados sin competencia: tú pagas de más</span></button>
+        <button type="button" data-sp-ir="p4"><i>4</i><b>Nadie los audita</b><span>Los árbitros que desaparecieron o nunca existieron</span></button>
+        <button type="button" data-sp-ir="p5"><i>5</i><b>No hay Estado de derecho</b><span>9 de cada 10 delitos jamás se investigan</span></button>
       </div>
       <p class="mx-p">En cada puerta: qué es, cuánto dinero pasa por ahí y <strong>quién gana, con nombre</strong>, en el país y en Jalisco. Cada nombre lleva un sello: <span class="mx-prueba doc">probado</span> si hay documento oficial o resolución, <span class="mx-prueba per">periodismo</span> si lo documentó un medio, <span class="mx-prueba den">denuncia</span> si nadie lo ha resuelto.</p>
     </div>
@@ -263,50 +293,49 @@
   </section>
 
   <!-- ============ PUERTA 1 · NO SE LES COBRA ============ -->
-  <section class="sp-estacion sp-estacion--larga" id="p1" data-folio="PUERTA 1" data-rotulo="1 · No se cobra">
+  <section class="sp-estacion sp-estacion--larga" id="p1" data-folio="PUERTA 1" data-rotulo="1 · No pagan">
     <div class="sp-estacion__ojo">
       <span class="sp-marca sp-marca--sello">Puerta 1 de 5</span>
       <span class="sp-marca">Impuestos</span>
     </div>
     <div class="sp-estacion__cuerpo mx-puerta">
       <div>
-        <h2 class="mx-t">No se les cobra</h2>
-        <p class="mx-p" style="margin-top:1rem"><strong>Cómo funciona:</strong> tu impuesto se cobra solo, antes de que veas tu sueldo. Arriba los impuestos se perdonan, se pelean veinte años en tribunales o simplemente no existen, como el impuesto a la herencia.</p>
+        <h2 class="mx-t">No pagan lo que tú pagas</h2>
+        <p class="mx-p" style="margin-top:1rem"><strong>Cómo funciona:</strong> a ti el impuesto te lo quitan antes de que veas tu sueldo, y si debes, el SAT te puede embargar. Arriba, el SAT perdonaba deudas millonarias y un buen despacho de abogados puede atorar un cobro veinte años. Misma ley, distinto trato.</p>
         <div data-mx-anim style="margin-top:var(--sp-e3)">
           <p class="mx-nota" style="margin-bottom:.8rem">Impuestos que cobra cada país, como parte de su economía (2024)</p>
           <div class="mx-barras">
             <div class="mx-barra"><span>Promedio OCDE</span><div class="pista"><i style="--v:100%"></i></div><b>34.1&nbsp;%</b></div>
             <div class="mx-barra rojo"><span>México</span><div class="pista"><i style="--v:53.7%"></i></div><b>18.3&nbsp;%</b></div>
           </div>
-          <p class="mx-nota" style="margin-top:.8rem">México cobra casi la mitad. Lo que no se cobra no llega a hospitales, escuelas ni fiscalías.</p>
+          <p class="mx-nota" style="margin-top:.8rem">México cobra casi la mitad, y lo cobra a los mismos de siempre: los que no pueden esconderse.</p>
         </div>
       </div>
       <div>
         <p class="mx-quien-t">Quién gana</p>
         <ul class="mx-quien">
-          <li><span class="mx-prueba doc">probado</span><b>108 contribuyentes</b><p>Se llevaron más de la mitad de los <strong>400,902 millones</strong> que el SAT perdonó de 2007 a 2018. Desde 2019 está prohibido; lo perdonado no regresó.</p></li>
+          <li><span class="mx-prueba doc">probado</span><b>108 contribuyentes</b><p>Se llevaron más de la mitad de los <strong>400,902 millones</strong> que el SAT perdonó de 2007 a 2018, en los gobiernos de Calderón (PAN) y Peña Nieto (PRI). Desde 2019 está prohibido; lo perdonado no regresó.</p></li>
           <li><span class="mx-prueba per">periodismo</span><b>Televisa, Cemex, Carso, Elektra, Grupo México, Peñoles, Liverpool, Chedraui…</b><p>Recibieron condonaciones y se ampararon para que no se supiera cuánto. Son 201 empresas (lista de Reforma, 2019).</p></li>
           <li><span class="mx-prueba doc">probado</span><b>Ricardo Salinas Pliego <small>· Elektra, TV Azteca</small></b><p>Litigó sus impuestos dos décadas. Tras perder en la Corte pactó <strong>32,132 millones</strong> en mensualidades hasta 2027; lo discutido superaba los 48 mil millones.</p></li>
-          <li><span class="mx-prueba doc">probado</span><b>Las 22 fortunas más grandes</b><p>Según Oxfam aportan 21 centavos de cada 100 pesos que recauda el gobierno federal, y heredan sin pagar nada.</p></li>
         </ul>
       </div>
     </div>
     <div class="sp-estacion__pie">
-      <span class="sp-marca">Fuente: OCDE · SAT · Reforma vía Animal Político · SCJN · Oxfam México</span>
+      <span class="sp-marca">Fuente: OCDE · SAT · Reforma vía Animal Político · SCJN</span>
       <button class="sp-marca sp-marca--sello" data-sp-ir="p2" style="background:none;border:0;cursor:pointer;font:inherit">Puerta 2 →</button>
     </div>
   </section>
 
   <!-- ============ PUERTA 2 · SE LES CONTRATA ============ -->
-  <section class="sp-estacion sp-estacion--larga" id="p2" data-folio="PUERTA 2" data-rotulo="2 · Se contrata">
+  <section class="sp-estacion sp-estacion--larga" id="p2" data-folio="PUERTA 2" data-rotulo="2 · Sin competir">
     <div class="sp-estacion__ojo">
       <span class="sp-marca sp-marca--sello">Puerta 2 de 5</span>
       <span class="sp-marca">Contratos</span>
     </div>
     <div class="sp-estacion__cuerpo mx-puerta">
       <div>
-        <h2 class="mx-t">Se les contrata</h2>
-        <p class="mx-p" style="margin-top:1rem"><strong>Cómo funciona:</strong> la ley dice que el gobierno debe comprar por concurso. Pero permite excepciones, y la excepción se volvió la regla: quien conoce al que firma, gana.</p>
+        <h2 class="mx-t">Ganan sin competir</h2>
+        <p class="mx-p" style="margin-top:1rem"><strong>Cómo funciona:</strong> la ley obliga al gobierno a comprar por concurso, para que gane el mejor precio. Pero permite excepciones, y la excepción se volvió la regla. Sin concurso no gana el mejor: gana el que conoce al que firma. Y paga el contribuyente.</p>
         <div data-mx-anim style="margin-top:var(--sp-e3)">
           <div class="mx-cien cuadros rojo" data-x="77" role="img" aria-label="77 de cada 100 compras federales sin concurso"></div>
           <p class="mx-cien-pie">De cada 100 compras del gobierno federal en 2023, <b style="color:var(--sp-sello-vivo)">77</b> se dieron sin concurso (IMCO).</p>
@@ -332,15 +361,15 @@
   </section>
 
   <!-- ============ PUERTA 3 · SE LES ENTREGA ============ -->
-  <section class="sp-estacion sp-estacion--larga" id="p3" data-folio="PUERTA 3" data-rotulo="3 · Se entrega">
+  <section class="sp-estacion sp-estacion--larga" id="p3" data-folio="PUERTA 3" data-rotulo="3 · Lo de todos">
     <div class="sp-estacion__ojo">
       <span class="sp-marca sp-marca--sello">Puerta 3 de 5</span>
       <span class="sp-marca">Concesiones y mercados</span>
     </div>
     <div class="sp-estacion__cuerpo mx-puerta">
       <div>
-        <h2 class="mx-t">Se les entrega</h2>
-        <p class="mx-p" style="margin-top:1rem"><strong>Cómo funciona:</strong> el agua, las vías del tren y el subsuelo son de todos. El gobierno los concesiona a particulares por décadas. Y donde pocas empresas controlan un mercado, cobran de más sin que nadie lo impida.</p>
+        <h2 class="mx-t">Se quedan con lo de todos</h2>
+        <p class="mx-p" style="margin-top:1rem"><strong>Cómo funciona:</strong> el agua, las vías del tren y el subsuelo son de la nación. El gobierno los concesiona a unos cuantos por décadas, y donde no hay competencia el precio lo pone el que manda, no el mercado. Por eso pagas de más en la tortilla, el pollo o el teléfono.</p>
         <div class="mx-dato" style="margin-top:var(--sp-e3)">
           <b>31<small> de cada 100</small></b>
           <span>pesos que pierden los hogares más pobres por pagar de más en tortilla, pollo, huevo, leche y medicinas en mercados sin competencia. Los más ricos pierden cinco veces menos (Cofece).</span>
@@ -349,7 +378,7 @@
       <div>
         <p class="mx-quien-t">Quién gana · país</p>
         <ul class="mx-quien">
-          <li><span class="mx-prueba doc">probado</span><b>Germán Larrea <small>· Grupo México, Ferromex</small></b><p>Multiplicó su fortuna 2.4 veces desde 2020 (Oxfam). Tiene la concesión del corredor de tren por donde corre la Línea 4 de Guadalajara; parte de la obra dependió de un acuerdo con Ferromex.</p></li>
+          <li><span class="mx-prueba doc">probado</span><b>Germán Larrea <small>· Grupo México, Ferromex</small></b><p>Tiene la concesión del corredor de tren por donde corre la Línea 4 de Guadalajara; parte de esa obra pública quedó condicionada a un acuerdo con Ferromex. Es el empresario cuya fortuna más creció desde 2020.</p></li>
           <li><span class="mx-prueba doc">probado</span><b>Carlos Slim <small>· América Móvil</small></b><p>Unos 107 mil millones de dólares en 2025. Su fortuna nació de la compra de Telmex en la privatización de 1990 y creció en un mercado de telefonía que dominan sus empresas.</p></li>
         </ul>
         <p class="mx-quien-t">Quién gana · Jalisco</p>
@@ -359,21 +388,21 @@
       </div>
     </div>
     <div class="sp-estacion__pie">
-      <span class="sp-marca">Fuente: Cofece (2016) · Oxfam · proyecto Línea 4, Gobierno de Jalisco · IIEG · Imdec · Informador</span>
+      <span class="sp-marca">Fuente: Cofece (2016) · proyecto Línea 4, Gobierno de Jalisco · IIEG · Imdec · Informador · Oxfam</span>
       <button class="sp-marca sp-marca--sello" data-sp-ir="p4" style="background:none;border:0;cursor:pointer;font:inherit">Puerta 4 →</button>
     </div>
   </section>
 
   <!-- ============ PUERTA 4 · NO SE LES VIGILA ============ -->
-  <section class="sp-estacion sp-estacion--larga" id="p4" data-folio="PUERTA 4" data-rotulo="4 · No se vigila">
+  <section class="sp-estacion sp-estacion--larga" id="p4" data-folio="PUERTA 4" data-rotulo="4 · Sin auditor">
     <div class="sp-estacion__ojo">
       <span class="sp-marca sp-marca--sello">Puerta 4 de 5</span>
       <span class="sp-marca">Contrapesos</span>
     </div>
     <div class="sp-estacion__cuerpo mx-puerta">
       <div>
-        <h2 class="mx-t">No se les vigila</h2>
-        <p class="mx-p" style="margin-top:1rem"><strong>Cómo funciona:</strong> las otras puertas existen porque nadie las cuida. En diciembre de 2024 desaparecieron los organismos que obligaban a dar información (INAI), a competir (Cofece) y a medir la pobreza (Coneval). Y hay dinero público que nunca tuvo vigilante.</p>
+        <h2 class="mx-t">Nadie los audita</h2>
+        <p class="mx-p" style="margin-top:1rem"><strong>Cómo funciona:</strong> las otras puertas se abren porque nadie las cuida. En diciembre de 2024 Morena y sus aliados desaparecieron los organismos que obligaban al gobierno a dar información (INAI), a cuidar la competencia (Cofece) y a medir sus programas (Coneval). Y hay dinero público que nunca tuvo vigilante.</p>
         <div class="mx-dato" style="margin-top:var(--sp-e3)">
           <b>7</b>
           <span>organismos autónomos extinguidos por decreto en 2024. La nueva Suprema Corte la eligió el 13&nbsp;% de los votantes en 2025.</span>
@@ -399,15 +428,15 @@
   </section>
 
   <!-- ============ PUERTA 5 · NO SE LES CASTIGA ============ -->
-  <section class="sp-estacion sp-estacion--larga" id="p5" data-folio="PUERTA 5" data-rotulo="5 · No se castiga">
+  <section class="sp-estacion sp-estacion--larga" id="p5" data-folio="PUERTA 5" data-rotulo="5 · Sin ley">
     <div class="sp-estacion__ojo">
       <span class="sp-marca sp-marca--sello">Puerta 5 de 5</span>
       <span class="sp-marca">Impunidad</span>
     </div>
     <div class="sp-estacion__cuerpo mx-puerta">
       <div>
-        <h2 class="mx-t">No se les castiga</h2>
-        <p class="mx-p" style="margin-top:1rem"><strong>Cómo funciona:</strong> si casi ningún delito se investiga, delinquir es negocio. Y el crimen organizado ya no solo vende droga: tiene tequileras, gasolineras, constructoras y hoteles.</p>
+        <h2 class="mx-t">No hay Estado de derecho</h2>
+        <p class="mx-p" style="margin-top:1rem"><strong>Cómo funciona:</strong> sin castigo no hay reglas, y sin reglas no hay mercado: el empresario honesto compite contra el que lava dinero, no paga impuestos y amenaza. El crimen organizado ya tiene tequileras, gasolineras, constructoras y hoteles.</p>
         <div data-mx-anim style="margin-top:var(--sp-e3)">
           <div class="mx-cien" data-x="93" role="img" aria-label="De cada 100 delitos, 93 no se denuncian o no se investigan"></div>
           <p class="mx-cien-pie">De cada 100 delitos, <b style="color:var(--sp-papel-050)">93</b> nunca entran al sistema (INEGI, 2025). En Jalisco, de los que sí entran, casi ninguno se resuelve: 97.8&nbsp;% de impunidad, la peor del país según México Evalúa.</p>
@@ -439,7 +468,7 @@
           <p class="mx-cuenta">13,635</p>
           <h2 class="mx-t" style="margin-top:.6rem">personas desaparecidas en Jalisco. <em>Cada punto es una.</em></h2>
         </div>
-        <p class="mx-p">Cuando las cinco puertas están abiertas, esto es lo que pasa abajo. El registro estatal cuenta 16,192. Jalisco fue primer lugar nacional en los dos sexenios anteriores, y este año gastó más en la FIFA que en buscarlos.</p>
+        <p class="mx-p">Cuando no hay Estado de derecho, esto es lo que pasa. El registro estatal cuenta 16,192. Jalisco fue primer lugar nacional en los dos sexenios anteriores, y este año gastó más en la FIFA que en buscarlos.</p>
       </div>
       <div class="mx-lienzo" data-mx-anim id="lienzo-jal"><canvas aria-label="13,635 puntos, uno por persona desaparecida en Jalisco" role="img"></canvas></div>
     </div>
@@ -450,35 +479,34 @@
   </section>
 
   <!-- ============ ¿Y TÚ? ============ -->
-  <section class="sp-estacion sp-estacion--larga" id="tu" data-folio="TÚ" data-rotulo="¿Y tú?">
+  <section class="sp-estacion sp-estacion--larga" id="tu" data-folio="TÚ" data-rotulo="¿Y a ti?">
     <div class="sp-estacion__ojo">
-      <span class="sp-marca sp-marca--sello">¿Y tú?</span>
-      <span class="sp-marca">Escribe lo que te entra al mes</span>
+      <span class="sp-marca sp-marca--sello">¿Y a ti?</span>
+      <span class="sp-marca">Escribe lo que entra a tu casa al mes</span>
     </div>
     <div class="sp-estacion__cuerpo">
-      <h2 class="mx-t">¿Dónde estás tú <em>en la escalera?</em></h2>
+      <h2 class="mx-t">¿Cuánto te cobra <em>la matrix a ti?</em></h2>
       <div class="mx-calc">
         <div class="mx-campo">
-          <label for="ingreso">Tu ingreso al mes, en pesos</label>
-          <div class="mx-entrada"><span>$</span><input id="ingreso" type="text" inputmode="numeric" autocomplete="off" value="9,451"></div>
+          <label for="ingreso">Ingreso de tu hogar al mes, en pesos</label>
+          <div class="mx-entrada"><span>$</span><input id="ingreso" type="text" inputmode="numeric" autocomplete="off" value="25,000"></div>
           <div class="mx-presets">
-            <button type="button" data-v="9451">Salario mínimo</button>
-            <button type="button" data-v="21790">Promedio por persona</button>
-            <button type="button" data-v="140998">El 10&nbsp;% de arriba</button>
+            <button type="button" data-v="9451">Un salario mínimo</button>
+            <button type="button" data-v="25955">Hogar promedio</button>
+            <button type="button" data-v="78698">Hogar del 10&nbsp;% de arriba</button>
           </div>
           <p class="mx-nota" style="margin-top:.8rem">Nada de lo que escribas sale de tu pantalla.</p>
         </div>
         <div class="mx-res">
-          <p class="mx-golpe" id="golpe">Carlos Slim junta tu mes en <b>2 segundos</b>.</p>
-          <div class="mx-escalera" id="escalera" aria-hidden="true"><div class="riel"></div></div>
+          <p class="mx-golpe" id="golpe"></p>
           <ul class="mx-lineas" id="lineas"></ul>
-          <p class="mx-nota">Escala logarítmica: cada tramo vale diez veces el anterior. Ingreso mensual por persona, ENIGH 2024 (Oxfam e Indesig); el promedio es el ingreso del 1&nbsp;% entre 44, como lo reporta Oxfam.</p>
+          <p class="mx-nota">Cálculo de Spoiler con el estudio de la Cofece (2016): los hogares más pobres pierden 31&nbsp;% de su ingreso por sobreprecios en mercados sin competencia y los más ricos, unas 4.4 veces menos; en medio estimamos en escala proporcional. Ingresos de hogar: ENIGH 2024 (INEGI, vía CEFP). Es una estimación, no una cuenta exacta.</p>
         </div>
       </div>
     </div>
     <div class="sp-estacion__pie">
-      <span class="sp-marca">Fuente: Oxfam México e Indesig, «¿Derechos o privilegios?» · Oxfam, «Oligarquía o democracia»</span>
-      <span class="sp-estado sp-estado--proceso">Pesos por segundo de Slim: cálculo derivado de Oxfam</span>
+      <span class="sp-marca">Fuente: Cofece, «Poder de mercado y bienestar» · INEGI, ENIGH 2024 · INE</span>
+      <span class="sp-estado sp-estado--proceso">Estimación</span>
     </div>
   </section>
 
@@ -490,7 +518,16 @@
     <div class="sp-estacion__cuerpo">
       <h2 class="sp-enunciado" data-sp-titulo="100" style="max-width:15ch">Las puertas están escritas. <em>Se pueden cerrar.</em></h2>
       <div class="mx-dos" style="align-items:start">
-        <p class="mx-p">La prueba de que la matrix se reescribe: subieron el salario mínimo y la pobreza bajó de 41.9 a 29.6&nbsp;% entre 2018 y 2024. Pero nadie tocó las cinco puertas. En el mismo periodo, el 10&nbsp;% más pobre ganó 16 pesos más al día y el 1&nbsp;% más rico, 7,123.</p>
+        <div>
+          <p class="mx-nota" style="margin-bottom:.8rem">CINCO REGLAS QUE CIERRAN LAS CINCO PUERTAS</p>
+          <ol class="mx-pend mx-reglas">
+            <li>Que todos paguen igual: cero perdones y juicios fiscales con plazo.</li>
+            <li>Que todo contrato público sea por concurso abierto y en línea.</li>
+            <li>Que toda concesión se licite, se publique y tenga competencia.</li>
+            <li>Que vuelvan los árbitros independientes del gobierno en turno.</li>
+            <li>Que se investigue el delito, no solo se cuente.</li>
+          </ol>
+        </div>
         <div>
           <p class="mx-nota" style="margin-bottom:.8rem">LO QUE TODAVÍA NO SABEMOS · ¿TIENES UN DOCUMENTO?</p>
           <ul class="mx-pend">
@@ -505,15 +542,14 @@
 <details class="mx-fuentes">
         <summary>Ver todas las fuentes</summary>
         <ul>
-          <li><b>Contador y escalera</b><a href="https://expansion.mx/empresas/2026/02/23/slim-gana-en-un-segundo-lo-que-un-mexicano-en-una-semana">Slim gana en un segundo lo que un mexicano en una semana (Expansión, Oxfam)</a> · <a href="https://www.xataka.com.mx/otros-1/millonarios-mexicanos-ricos-que-nunca-casi-40-millones-viven-carencias">273 dólares por segundo y 21 centavos de cada 100 (Xataka)</a> · <a href="https://expansion.mx/economia/2025/08/20/1-mas-ricos-mexico-gana-4700-pesos-dia-mas-pobres-70-pesos">Ingreso por decil y del 1&nbsp;% (Expansión, Oxfam e Indesig)</a> · <a href="https://www.bloomberglinea.com/latinoamerica/mexico/salario-minimo-en-mexico-aumentara-a-mxn31504-diarios-para-2026/">Salario mínimo 2026 (Bloomberg Línea)</a></li>
+          <li><b>Contadores y calculadora</b><a href="https://imco.org.mx/wp-content/uploads/2024/12/ReporteIRC.pdf">IMCO, Índice de Riesgos de Corrupción 2024 (136,240 millones sin concurso)</a> · <a href="https://grupoanimal.mx/politica/ine-alza-financiamiento-partidos-2026">INE, financiamiento 2026</a> · <a href="https://aaradill.github.io/estudio_cofece_poder_de_mercado_sept_2016.pdf">Cofece, Poder de mercado y bienestar</a> · <a href="https://www.cefp.gob.mx/publicaciones/infografias/2025/deh/infdeh0032025.pdf">CEFP, ingreso por decil ENIGH 2024</a></li>
           <li><b>Capa 01</b><a href="https://www.eluniversal.com.mx/cartera/mexico-aumenta-recaudacion-fiscal-en-la-region-ocde-reporta-crecimiento-moderado-en-america-latina/">Recaudación de México (El Universal, OCDE)</a> · <a href="https://www.publimetro.com.mx/noticias/2026/05/06/mexico-recauda-menos-que-el-caribe-ocde-exhibe-rezago-fiscal/">Promedio OCDE (Publimetro)</a> · <a href="https://idconline.mx/fiscal-contable/2019/05/21/a-quienes-condonaron-impuestos-en-sexenios-anteriores">Condonaciones 2007–2018 (IDC)</a> · <a href="https://expansion.mx/empresas/2019/10/02/172335-mdp-condonaciones-pero-faltan-200-empresas-amparadas">Empresas amparadas (Expansión)</a> · <a href="https://www.bloomberglinea.com/latinoamerica/mexico/salinas-pliego-pagara-mxn32132-millones-por-adeudos-al-sat-tras-dos-decadas-de-litigios/">Grupo Salinas y el SAT (Bloomberg Línea)</a></li>
           <li><b>Capa 02</b><a href="https://inegi.org.mx/contenidos/saladeprensa/boletines/2026/envipe/ENVIPE2026_RR.pdf">INEGI, ENVIPE 2026</a> · <a href="https://www.infobae.com/mexico/2024/12/21/publican-en-el-dof-reforma-que-desaparece-a-7-organismos-autonomos/">Extinción de 7 órganos autónomos (Infobae)</a> · <a href="https://politica.expansion.mx/mexico/2025/06/01/ine-estima-entre-12-57-y-13-32-de-participacion-en-eleccion-judicial">Participación en la elección judicial (Expansión)</a></li>
           <li><b>Capa 03</b><a href="https://aaradill.github.io/estudio_cofece_poder_de_mercado_sept_2016.pdf">Cofece, Poder de mercado y bienestar</a> · <a href="https://imco.org.mx/wp-content/uploads/2024/12/ReporteIRC.pdf">IMCO, Índice de Riesgos de Corrupción 2024</a></li>
           <li><b>Capa 04</b><a href="https://imco.org.mx/pisa-2022-dos-de-cada-tres-estudiantes-en-mexico-no-alcanzan-el-nivel-basico-de-aprendizajes-en-matematicas/">IMCO, PISA 2022</a> · <a href="https://iieg.jalisco.gob.mx/acervo/portal/reportes/2026/08/boletin_economico_iieg_jalisco_agosto_2026.pdf">IIEG, informalidad 2.º trimestre 2026</a></li>
-          <li><b>Contraste</b><a href="https://www.nmas.com.mx/nacional/porcentaje-inegi-pobreza-mexico-2025-cuantas-personas-viven-esta-situacion-cifra/">INEGI, pobreza 2024 (N+)</a> · <a href="https://mexicocomovamos.mx/wp-content/uploads/2025/12/InfografiaMCV_SalarioMinimo_2026.pdf">México, ¿cómo vamos?, salario mínimo</a></li>
           <li><b>Quién es quién · país</b><a href="https://expansion.mx/empresas/2025/09/29/grupo-carso-acuerda-perforar-pozos-pemex-campo-ixachi">Contrato Carso–Pemex en Ixachi (Expansión)</a> · <a href="https://www.animalpolitico.com/2019/05/televisoras-bancos-equipos-futbol-lista-beneficiados-condonacion-impuestos">Lista de beneficiados por condonaciones (Animal Político)</a> · <a href="https://obras.expansion.mx/construccion/2019/10/03/cemex-entre-las-empresas-condonadas-por-el-sat-pero-amparadas">Empresas amparadas (Expansión Obras)</a> · <a href="https://politica.expansion.mx/mexico/2021/10/26/turin-cemex-y-vw-ganaron-en-condonacion-fiscal-con-pena-y-calderon-segun-amlo">Cifras de López Obrador sobre condonaciones (Expansión)</a> · <a href="https://politica.expansion.mx/mexico/2026/08/20/quien-es-fernando-farias-laguna-huachicol-fiscal">Fernando Farías Laguna (Expansión)</a> · <a href="https://www.cronica.com.mx/nacional/2026/08/27/vinculan-a-proceso-a-fernando-farias-laguna-por-huachicol-fiscal/">Vinculación a proceso (Crónica)</a> · <a href="https://politica.expansion.mx/mexico/2025/09/09/lo-que-se-sabe-de-la-red-de-huachicol-fiscal-desmantelada">Red de huachicol fiscal (Expansión)</a></li>
           <li><b>Quién es quién · Jalisco</b><a href="https://www.sinembargo.mx/4515737/alfaro-y-lemus-avalaron-boom-inmobiliario-sin-consulta-y-con-despojos-acusan-vecinos/">Denuncia por terrenos en Providencia e Imdec (SinEmbargo)</a> · <a href="https://www.sinembargo.mx/4431172/jalisco-pablo-lemus-entre-presuntos-fraudes-y-un-banco-fantasma/">Denuncia por Accendo Banco (SinEmbargo)</a> · <a href="https://www.bloomberglinea.com/2021/09/28/accendo-banco-pierde-licencia-bancaria-y-la-cnbv-inicia-proceso-de-liquidacion/">Accendo pierde licencia (Bloomberg Línea)</a> · <a href="https://serendipia.digital/datos-y-mas/costo-del-fan-fest/">Contrato CTO-104/26 y fideicomiso (Serendipia)</a> · <a href="https://grupoanimal.mx/politica/mundial-2026-jalisco-costo-sede-guadalajara">Siete contratos del Mundial (Animal Político)</a> · <a href="https://www.proceso.com.mx/reportajes/2023/4/15/raul-padilla-mas-de-tres-decadas-de-cacicazgo-en-la-udeg-304593.html">Raúl Padilla y la UdeG (Proceso)</a> · <a href="https://politica.expansion.mx/mexico/2019/07/12/renuncia-superdelgado-jalisco-carlos-lomeli-bolanos-mcci">Renuncia de Lomelí (Expansión)</a> · <a href="https://politica.expansion.mx/mexico/2020/07/27/la-sfp-multa-e-inhabilita-a-dos-farmaceuticas-del-exsuperdelegado-carlos-lomeli">Sanción de la SFP (Expansión)</a> · <a href="https://www.infobae.com/mexico/2026/07/23/quienes-son-los-sancionados-por-eeuu-vinculados-al-cjng-esta-es-la-lista-del-tesoro/">Sancionados del CJNG, julio 2026 (Infobae)</a> · <a href="https://letrafria.com/a-pesar-de-deficit-conagua-otorga-mas-concesiones-de-explotacion-de-acuiferos-en-el-sur-de-jalisco-a-agroindustria/">Concesiones de agua (Letra Fría)</a></li>
-          <li><b>Quién gana</b><a href="https://expansion.mx/economia/2026/01/19/oxfam-los-ultrarricos-tienen-4-000-veces-mas-probabilidades-de-ocupar-un-cargo-politico">Oxfam, Oligarquía o democracia (Expansión)</a> · <a href="https://grupoanimal.mx/politica/ine-alza-financiamiento-partidos-2026">INE, financiamiento 2026 (Grupo Animal)</a></li>
+          <li><b>Fortunas</b><a href="https://expansion.mx/economia/2026/01/19/oxfam-los-ultrarricos-tienen-4-000-veces-mas-probabilidades-de-ocupar-un-cargo-politico">Oxfam, Oligarquía o democracia (Expansión)</a> · <a href="https://grupoanimal.mx/politica/ine-alza-financiamiento-partidos-2026">INE, financiamiento 2026 (Grupo Animal)</a></li>
           <li><b>Jalisco</b><a href="https://www.elfinanciero.com.mx/estados/2026/08/06/jalisco-acumula-26-investigaciones-por-la-desaparicion-de-jovenes-en-un-solo-mes/">Desaparecidos (El Financiero)</a> · <a href="https://www.cronica.com.mx/jalisco/guadalajara/2026/07/28/jalisco-sale-del-primer-lugar-nacional-en-personas-desaparecidas-ahora-ocupa-el-noveno-sitio/">TResearch (Crónica)</a> · <a href="https://zetatijuana.com/2026/03/fgr-confirma-rancho-izaguirre-era-campo-de-adiestramiento-del-cjng-cndh-acredita-omisiones-de-fiscalia-jalisciense/">Rancho Izaguirre (Zeta)</a> · <a href="https://www.nmas.com.mx/nacional/el-mencho-es-abatido-jalisco-gobierno-mexico-confirma-muerte-nemesio-oseguera-lider-cjng/">Muerte de «El Mencho» (N+)</a> · <a href="https://www.elfinanciero.com.mx/mundo/2026/02/19/eu-debilita-al-cjng-tesoro-de-eu-sanciona-a-complejo-turistico-de-puerto-vallarta/">Sanciones del Tesoro (El Financiero)</a> · <a href="https://www.elimparcial.com/mexico/2026/03/18/impunidad-en-mexico-alcanza-9923-de-los-delitos-revela-mexico-evalua/">Impunidad por estado (El Imparcial)</a> · <a href="https://mide.jalisco.gob.mx/mide/reporte/ficha_indicador/2057">Cifra negra Jalisco (MIDE)</a> · <a href="https://www.liderempresarial.com/bajo-la-pobreza-en-jalisco/">Pobreza Jalisco (Líder Empresarial)</a> · <a href="https://www.liderempresarial.com/puede-guadalajara-repoblar-su-centro-sin-provocar-mas-gentrificacion/">Renta en la Americana (Líder Empresarial)</a> · <a href="https://grupoanimal.mx/politica/mundial-2026-jalisco-costo-sede-guadalajara">Costo del Mundial (Grupo Animal)</a></li>
         </ul>
       </details>
@@ -529,90 +565,68 @@
 
 <script>
 {
-  /* Ritmo de Slim en pesos: Oxfam compara 1 segundo de su fortuna (273 USD)
-     con 19 días de salario mínimo 2025 (278.80 al día) => ≈ 5,297 pesos/s. */
-  const SLIM_S = 19 * 278.80;
-  const MIN_S = 315.04 / 86400;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt0 = new Intl.NumberFormat('es-MX', {maximumFractionDigits: 0});
-  const fmt2 = new Intl.NumberFormat('es-MX', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const fmt1 = new Intl.NumberFormat('es-MX', {maximumFractionDigits: 1});
 
-  /* --- Contador en vivo --- */
-  const vSlim = document.getElementById('vivo-slim');
-  const vMin = document.getElementById('vivo-min');
+  /* --- Contadores: dinero público al ritmo anual reportado --- */
+  const AÑO = 365 * 86400;
+  const SIN_CONCURSO_S = 136240e6 / AÑO;   /* IMCO: adjudicaciones directas federales 2023 */
+  const PARTIDOS_S = 7737252697 / AÑO;     /* INE: financiamiento federal 2026 */
+  const vA = document.getElementById('vivo-a'), vB = document.getElementById('vivo-b');
   const t0 = performance.now();
   const latir = () => {
     const s = (performance.now() - t0) / 1000;
-    vSlim.textContent = '$' + fmt0.format(s * SLIM_S);
-    vMin.textContent = '$' + fmt2.format(s * MIN_S);
+    vA.textContent = '$' + fmt0.format(s * SIN_CONCURSO_S);
+    vB.textContent = '$' + fmt0.format(s * PARTIDOS_S);
   };
   setInterval(latir, quieto ? 1000 : 90);
   latir();
 
-  /* --- Calculadora --- */
-  const ref = [
-    {v: 2168, t: 'El 10&nbsp;% más pobre', c: '$2,168'},
-    {v: 21790, t: 'Promedio', c: '$21,790'},
-    {v: 140998, t: 'El 10&nbsp;% más rico', c: '$140,998'},
-    {v: 958777, t: 'El 1&nbsp;% más rico', c: '$958,777'}
-  ];
-  const lo = 3, hi = 6.15;
-  const pos = v => Math.min(100, Math.max(0, (Math.log10(Math.max(v, 1)) - lo) / (hi - lo) * 100));
-  const esc = document.getElementById('escalera');
-  const ancla = p => p < 14 ? '0%' : p > 86 ? '-100%' : '-50%';
-  esc.insertAdjacentHTML('beforeend', ref.map((r, i) =>
-    `<div class="mx-mk ${i % 2 ? 'r2' : ''}" style="left:${pos(r.v)}%;--tx:${ancla(pos(r.v))}"><i></i><span>${r.t}<br>${r.c}</span></div>`).join('') +
-    '<div class="mx-mk mx-mk--tu" id="mk-tu"><i></i><span>TÚ</span></div>');
-  const mkTu = document.getElementById('mk-tu');
+  /* --- Calculadora: sobreprecio por falta de competencia (Cofece) --- */
+  const D1 = 16795 / 3, D10 = 236095 / 3;       /* ingreso mensual por hogar, deciles I y X (ENIGH 2024) */
+  const P1 = 0.31, P10 = 0.31 / 4.42;           /* pérdida del decil I y del decil X */
+  const perdida = m => {
+    if (m <= D1) return P1;
+    if (m >= D10) return P10;
+    const k = (Math.log(m) - Math.log(D1)) / (Math.log(D10) - Math.log(D1));
+    return P1 + (P10 - P1) * k;
+  };
   const inp = document.getElementById('ingreso');
   const golpe = document.getElementById('golpe');
   const lineas = document.getElementById('lineas');
-  const dur = s => s < 60 ? fmt2.format(s).replace(/\.00$/, '') + (s === 1 ? ' segundo' : ' segundos')
-                 : s < 3600 ? fmt0.format(s / 60) + ' minutos' : fmt2.format(s / 3600) + ' horas';
   const calcular = () => {
     const m = Number(String(inp.value).replace(/[^\d.]/g, ''));
-    if (!m || m <= 0) {
-      golpe.textContent = 'Escribe cuánto te entra al mes.';
-      lineas.innerHTML = '';
-      mkTu.style.left = '0%';
-      return;
-    }
-    const seg = m / SLIM_S;
-    golpe.innerHTML = 'Carlos Slim junta tu mes en <b>' + dur(seg) + '</b>.';
-    mkTu.style.left = pos(m) + '%';
-    mkTu.style.setProperty('--tx', ancla(pos(m)));
-    const anios = (SLIM_S * 86400) / (m * 12);
-    const vsProm = m / 21790;
-    const vsUno = 958777 / m;
+    if (!m || m <= 0) { golpe.textContent = 'Escribe cuánto entra a tu casa al mes.'; lineas.innerHTML = ''; return; }
+    const p = perdida(m);
+    const mes = m * p;
+    golpe.innerHTML = 'Por falta de competencia, tu hogar pierde unos <b>$' + fmt0.format(mes) + ' al mes</b>.';
     lineas.innerHTML = [
-      'Para juntar lo que su fortuna crece en <b>un solo día</b> necesitarías <b>' + fmt0.format(anios) + ' años</b> de tu ingreso, sin gastar un peso.',
-      vsProm >= 1 ? 'Ganas <b>' + fmt2.format(vsProm) + ' veces</b> el promedio por persona en México.' : 'Ganas <b>' + fmt0.format(vsProm * 100) + '&nbsp;%</b> del promedio por persona en México.',
-      vsUno > 1 ? 'Alguien del 1&nbsp;% más rico gana <b>' + fmt0.format(vsUno) + ' veces</b> lo que tú.' : 'Estás en el 1&nbsp;% más rico. La matrix trabaja para ti.'
+      'Son <b>' + fmt1.format(p * 100) + '&nbsp;%</b> de su ingreso, unos <b>$' + fmt0.format(mes * 12) + ' al año</b>, que se quedan en manos de quien controla el mercado.',
+      'Entre menos ganas, más te cuesta: un hogar del 10&nbsp;% más pobre pierde 31&nbsp;%; uno del 10&nbsp;% más rico, unos 7.',
+      'Aparte, el gobierno federal gasta al año <b>136 mil millones sin concurso</b>: cerca de mil pesos por habitante. Y cada elector pone casi 80 pesos al año para los partidos.'
     ].map(x => '<li>' + x + '</li>').join('');
   };
   inp.addEventListener('input', calcular);
   inp.addEventListener('blur', () => { const m = Number(String(inp.value).replace(/[^\d.]/g, '')); if (m) inp.value = fmt0.format(m); });
-  document.querySelectorAll('.mx-presets button').forEach(b => b.addEventListener('click', () => {
-    inp.value = fmt0.format(Number(b.dataset.v)); calcular();
-  }));
+  document.querySelectorAll('.mx-presets button').forEach(b => b.addEventListener('click', () => { inp.value = fmt0.format(Number(b.dataset.v)); calcular(); }));
   calcular();
 
   /* --- Cien puntos --- */
   document.querySelectorAll('.mx-cien').forEach(g => {
     const x = Number(g.dataset.x);
-    /* Los apagados se reparten al azar con semilla fija: siempre el mismo dibujo. */
     let s = 7 + x, orden = [...Array(100).keys()];
     for (let i = 99; i > 0; i--) { s = s * 16807 % 2147483647; const j = s % (i + 1); [orden[i], orden[j]] = [orden[j], orden[i]]; }
-    const apagados = new Set(orden.slice(0, x));
+    const marcados = new Set(orden.slice(0, x));
     g.innerHTML = [...Array(100).keys()].map(i =>
-      `<i class="${apagados.has(i) ? 'x' : ''}" style="transition-delay:${quieto ? 0 : (orden.indexOf(i) * 18)}ms"></i>`).join('');
+      `<i class="${marcados.has(i) ? 'x' : ''}" style="transition-delay:${quieto ? 0 : (orden.indexOf(i) * 18)}ms"></i>`).join('');
   });
 
   /* --- Desaparecidos: un punto por persona --- */
   const N = 13635;
   const caja = document.getElementById('lienzo-jal');
   const cv = caja.querySelector('canvas');
-  let dibujados = 0, anim = null;
+  let dibujados = 0;
   const pintar = hasta => {
     const W = caja.clientWidth, H = caja.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
     if (!W || !H) return;
@@ -620,10 +634,8 @@
     const c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, W, H);
-    const paso = Math.sqrt(W * H / N);
-    const cols = Math.floor(W / paso), r = Math.max(paso * 0.32, 0.7);
-    const col = getComputedStyle(document.body).getPropertyValue('--sp-papel-200').trim() || '#DED6C6';
-    c.fillStyle = col;
+    const paso = Math.sqrt(W * H / N), cols = Math.floor(W / paso), r = Math.max(paso * 0.32, 0.7);
+    c.fillStyle = getComputedStyle(document.body).getPropertyValue('--sp-papel-200').trim() || '#DED6C6';
     for (let i = 0; i < hasta; i++) {
       const x = (i % cols) * paso + paso / 2, y = Math.floor(i / cols) * paso + paso / 2;
       if (y > H) break;
@@ -633,34 +645,21 @@
   const correr = () => {
     if (quieto) { dibujados = N; pintar(N); return; }
     const ini = performance.now();
-    const paso = t => {
-      const k = Math.min(1, (t - ini) / 4200);
-      dibujados = Math.round(N * (1 - Math.pow(1 - k, 2)));
-      pintar(dibujados);
-      if (k < 1) anim = requestAnimationFrame(paso);
-    };
-    anim = requestAnimationFrame(paso);
+    const paso = t => { const k = Math.min(1, (t - ini) / 4200); dibujados = Math.round(N * (1 - Math.pow(1 - k, 2))); pintar(dibujados); if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
   };
   const ro = new ResizeObserver(() => pintar(dibujados));
   ro.observe(caja);
 
-  /* --- Encender gráficas cuando entran en cuadro (barrido, no IntersectionObserver:
-         el scroll vive en .sp-nav-raiz, igual que en el motor del sistema) --- */
+  /* --- Encender gráficas al entrar en cuadro (barrido sobre .sp-nav-raiz) --- */
   const raiz = document.querySelector('.sp-nav-raiz');
   const pendientes = new Set(document.querySelectorAll('[data-mx-anim]'));
+  const encender = el => { el.classList.add('on'); el.querySelectorAll('.mx-cien').forEach(g => g.classList.add('on')); if (el === caja) correr(); };
   const revisar = () => {
     const h = innerHeight;
-    pendientes.forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.top < h * 0.82 && r.bottom > 0) {
-        pendientes.delete(el);
-        el.classList.add('on');
-        el.querySelectorAll('.mx-cien').forEach(g => g.classList.add('on'));
-        if (el === caja) correr();
-      }
-    });
+    pendientes.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < h * 0.82 && r.bottom > 0) { pendientes.delete(el); encender(el); } });
   };
-  if (quieto) { pendientes.forEach(el => { el.classList.add('on'); el.querySelectorAll('.mx-cien').forEach(g => g.classList.add('on')); }); pendientes.clear(); correr(); }
+  if (quieto) { pendientes.forEach(encender); pendientes.clear(); }
   let tic = false;
   raiz.addEventListener('scroll', () => { if (!tic) { tic = true; requestAnimationFrame(() => { tic = false; revisar(); }); } }, {passive: true});
   addEventListener('resize', revisar);
